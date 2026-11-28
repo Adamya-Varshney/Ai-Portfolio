@@ -357,81 +357,77 @@
       "accentColor": "#3b82f6"
     },
     {
-      "title": "SAM: AI Chatbot with RAG",
+      "title": "SAM — Full-Stack AI Assistant",
+      "sidebarTitle": "SAM v2",
       "section": "Product & Tech Projects",
-      "category": "Agentic AI / Conversational",
-      "imageFit": "contain",
-      "description": "A multi-capability AI agent built with LangGraph and Streamlit, combining RAG-powered knowledge retrieval, live web search, and a code interpreter — all within a multi-threaded chat interface with real-time response streaming. Maintains persistent context across parallel conversation threads for a coherent, research-grade assistant experience.",
+      "category": "Agentic AI / Full-Stack",
+      "imageFit": "cover",
+      "description": "A production full-stack AI assistant built with Next.js, FastAPI, and LangGraph. SAM v2 ships persistent conversation history (PostgreSQL checkpointer), RAG over user-uploaded PDFs (pgvector), long-term cross-thread user memory, Supabase Auth (email + Google OAuth), real-time SSE streaming, and MCP integrations with Google Drive and GitHub — all deployed on Vercel + Railway.",
       "techStack": [
-        "Agentic AI",
-        "RAG Pipeline",
-        "Multi-turn Memory",
+        "Next.js",
+        "FastAPI",
         "LangGraph",
-        "Real-time Streaming",
-        "Web Search",
-        "Code Interpreter"
+        "Supabase",
+        "pgvector",
+        "GPT-4o-mini",
+        "Tavily Search",
+        "Vercel AI SDK",
+        "MCP",
+        "OAuth 2.0",
+        "Railway",
+        "SSE Streaming"
       ],
       "date": "2026",
-      "status": "Completed",
-      "featured": false,
+      "status": "Live",
+      "featured": true,
       "isLive": true,
       "links": [
         {
-          "name": "Deck",
-          "url": "/projects/SAM_Agentic_RAG Architecture.pdf"
+          "name": "Live App",
+          "url": "https://sam-ai-chatbot-on-lang-graph.vercel.app/"
         },
         {
-          "name": "Prototype",
-          "url": "https://sam-ai-chatbot.streamlit.app/"
+          "name": "GitHub",
+          "url": "https://github.com/Adamya-Varshney/SAM-AI-Chatbot-on-LangGraph"
         }
       ],
-      "embedUrl": "/projects/SAM_Agentic_RAG Architecture.pdf",
       "images": [
         {
           "src": "/projects/sam.png",
-          "alt": "SAM — AI chatbot with RAG, web search and code interpreter"
+          "alt": "SAM v2 — Full-Stack AI Assistant with RAG, Web Search and MCP"
         }
       ],
-      "workflowImages": [
-        {
-          "src": "/projects/sam architecture/Agent Ingestion & Vectorization.png",
-          "label": "Agent Ingestion & Vectorization"
-        },
-        {
-          "src": "/projects/sam architecture/Agent Tool Calling.png",
-          "label": "Agent Tool Calling"
-        },
-        {
-          "src": "/projects/sam architecture/Agent Workflow.png",
-          "label": "Agent Workflow"
-        }
-      ],
-      "objective": "Most AI assistants are stateless and single-purpose — they forget context and can't combine knowledge retrieval, live search, and code execution in one conversation. SAM is a multi-capability research agent that does all three, across parallel threads with persistent memory.",
+      "objective": "Most AI chatbots are stateless prototypes — sessions reset, documents vanish, and there's no memory of who you are. SAM v2 is a production-grade full-stack assistant that actually persists: conversations survive page refreshes, PDFs stay indexed between sessions, and the agent remembers cross-thread context about you. It connects to your real tools — Google Drive and GitHub — via OAuth-based MCP, and streams responses token-by-token with tool-call status events.",
       "keyInsights": [
         {
-          "icon": "📚",
-          "label": "RAG Knowledge Retrieval",
-          "text": "Retrieval-augmented generation ensures factual, document-grounded answers — not hallucinations."
+          "icon": "🗄️",
+          "label": "Persistent Conversations",
+          "text": "LangGraph's PostgreSQL checkpointer stores full conversation state — threads survive restarts and are owned per-user via RLS."
         },
         {
-          "icon": "🌐",
-          "label": "Live Web Search",
-          "text": "Real-time search integration keeps responses current beyond the model's training cutoff."
+          "icon": "📄",
+          "label": "Persistent PDF RAG",
+          "text": "Uploaded PDFs are chunked, embedded, and stored in pgvector. Vectors persist between sessions — re-upload is never needed."
         },
         {
-          "icon": "💻",
-          "label": "Code Interpreter",
-          "text": "Inline code execution lets SAM run Python, debug logic, and return results — all within the chat."
+          "icon": "🧠",
+          "label": "Long-term Cross-thread Memory",
+          "text": "The agent stores and recalls facts about the user across different conversation threads — name, preferences, context — using semantic vector search."
         },
         {
-          "icon": "🧵",
-          "label": "Multi-threaded Memory",
-          "text": "Parallel conversation threads each maintain their own persistent context for coherent, long-running sessions."
+          "icon": "🔗",
+          "label": "MCP Tool Integrations",
+          "text": "Users connect Google Drive and GitHub via OAuth. The LangGraph agent loads per-user MCP tools and can search files, read repos, and list issues live in-chat."
         },
         {
           "icon": "⚡",
-          "label": "Real-time Streaming",
-          "text": "Token-by-token response streaming makes the interface feel fast and natural — not a loading spinner."
+          "label": "SSE Streaming + Tool Status",
+          "text": "Responses stream token-by-token via Server-Sent Events. Tool calls (web search, MCP) surface as inline status events so the UI stays live."
+        },
+        {
+          "icon": "🔐",
+          "label": "Auth + Data Isolation",
+          "text": "Supabase Auth handles email and Google OAuth. Row Level Security enforces strict per-user data isolation across all tables."
         }
       ],
       "accentColor": "#ea580c"
