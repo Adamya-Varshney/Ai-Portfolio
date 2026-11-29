@@ -284,8 +284,7 @@ function SectionCard({ title, icon, accent, accentBg, children }: {
 }) {
   return (
     <div className="rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm">
-      <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100"
-        style={{ borderLeftWidth: 4, borderLeftColor: accent, borderLeftStyle: 'solid' }}>
+      <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100">
         <span style={{ color: accent }}>{icon}</span>
         <h2 className="text-sm font-bold uppercase tracking-wider text-gray-700">{title}</h2>
       </div>
@@ -301,8 +300,7 @@ function SidebarCard({ title, icon, accent, accentBg, children }: {
 }) {
   return (
     <div className="rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm">
-      <div className="flex items-center gap-2.5 px-5 py-3.5 border-b border-gray-100"
-        style={{ borderLeftWidth: 4, borderLeftColor: accent, borderLeftStyle: 'solid' }}>
+      <div className="flex items-center gap-2.5 px-5 py-3.5 border-b border-gray-100">
         <span style={{ color: accent }}>{icon}</span>
         <h3 className="text-xs font-bold uppercase tracking-wider text-gray-700">{title}</h3>
       </div>
