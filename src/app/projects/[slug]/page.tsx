@@ -5,6 +5,7 @@ import { getConfig } from '@/lib/config-loader';
 import { fromSlug } from '@/lib/project-slug';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import DeckViewer from '@/components/projects/DeckViewer';
 import {
   ArrowLeft, ExternalLink, Tag,
   Layers, ChevronRight, FileText, Target, Lightbulb, Workflow
@@ -282,13 +283,7 @@ export default function ProjectPage() {
                   Full screen
                 </a>
               </div>
-              <iframe
-                src={`${project.embedUrl}#toolbar=0&navpanes=0`}
-                width="100%"
-                className="border-0 bg-white"
-                style={{ height: '72vh' }}
-                title={`${project.title} deck`}
-              />
+              <DeckViewer src={project.embedUrl} title={`${project.title} deck`} />
             </div>
           </motion.div>
         )}
