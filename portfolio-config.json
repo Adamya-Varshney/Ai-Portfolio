@@ -433,6 +433,88 @@
       "accentColor": "#ea580c"
     },
     {
+      "title": "FitSAM — Agentic AI Fitness Coach",
+      "sidebarTitle": "FitSAM",
+      "section": "Product & Tech Projects",
+      "category": "Agentic AI / Health",
+      "imageFit": "cover",
+      "description": "FitSAM is a personal fitness and diet coach agent built as a Claude artifact. It plans each week, nudges on a fixed schedule, and keeps you accountable through chat. Google Sheets, connected over MCP, is the agent's long-term memory: Profile, Weekly Plan, Log and Videos tabs. A two-tier router answers most messages on a fast model and escalates plan rewrites to a stronger planner. Every turn returns structured JSON, so check-ins are logged automatically and plan changes wait for one-tap approval. Scheduled Claude tasks run the weekly loop: Sunday plan generation, morning nudges and evening check-ins. An Android home-screen widget, fed by a key-protected Apps Script endpoint, puts today's plan one glance away.",
+      "objective": "Fitness apps hand you a generic plan and then go silent, and most people fall off within weeks. The plan never adapts to missed sessions, travel, injuries or what's actually in the fridge, and logging is tedious. Generic advice also ignores real constraints: a vegetarian diet, a hostel kitchen on weekdays, getting home tired at 7:30 PM. FitSAM closes that gap. It is a coach that plans around your constraints, checks in on schedule, logs from plain-language replies, and rewrites the week when life gets in the way.",
+      "techStack": [
+        "Claude Artifacts",
+        "LLM Routing",
+        "Structured JSON Outputs",
+        "MCP",
+        "Google Sheets",
+        "Scheduled Agents",
+        "Google Apps Script",
+        "KWGT Widget",
+        "Prompt Engineering",
+        "Human-in-the-loop"
+      ],
+      "date": "2026",
+      "status": "Live",
+      "featured": true,
+      "isLive": true,
+      "links": [
+        {
+          "name": "Live App",
+          "url": "https://claude.ai/artifact/TMKxYZnFfB9Cw7VJKZSSHt"
+        }
+      ],
+      "images": [
+        {
+          "src": "/projects/fitsam.png",
+          "alt": "FitSAM — Agentic AI Fitness Coach"
+        }
+      ],
+      "diagrams": [
+        {
+          "src": "/projects/fitsam-architecture.png",
+          "alt": "FitSAM agent architecture",
+          "caption": "Architecture: interfaces, a two-tier agent core with an action layer, and Google Sheets + scheduled tasks as memory and automation."
+        },
+        {
+          "src": "/projects/fitsam-workflow.png",
+          "alt": "FitSAM workflows",
+          "caption": "Workflows: the weekly coaching loop driven by scheduled tasks, and per-message routing between the quick responder and the planner."
+        }
+      ],
+      "keyInsights": [
+        {
+          "icon": "🔀",
+          "label": "Two-tier model routing",
+          "text": "A fast model handles check-ins, logging and quick swaps, and escalates only plan creation or rework to a stronger planner at medium effort. This keeps latency and cost low."
+        },
+        {
+          "icon": "🧾",
+          "label": "Structured outputs, zero parsing",
+          "text": "Every turn returns one JSON object: reply, a log entry, YouTube watch queries, and for plans, day-level plan_updates plus a carry_note for next week."
+        },
+        {
+          "icon": "🗂️",
+          "label": "Sheets as agent memory (MCP)",
+          "text": "Profile, Weekly Plan, Log and Videos tabs are read and written via the Google Sheets MCP connector. The user can inspect and edit everything the agent knows."
+        },
+        {
+          "icon": "⏰",
+          "label": "Scheduled coaching loop",
+          "text": "Sunday 7:33 AM plan generation, Mon–Sat morning nudges and daily 6:57 PM check-ins. Log data and carry notes feed back into next week's plan."
+        },
+        {
+          "icon": "✅",
+          "label": "Human-in-the-loop plan edits",
+          "text": "Check-ins are logged automatically, but any rewrite of the weekly plan shows up as a proposal card and only changes after the user taps Apply."
+        },
+        {
+          "icon": "📱",
+          "label": "Glanceable everywhere",
+          "text": "An in-app toast and chime nudge you while the app is open, a multi-year calendar tracks consistency, and a KWGT Android widget reads a key-secured Apps Script JSON feed."
+        }
+      ],
+      "accentColor": "#f4512c"
+    },
+    {
       "title": "Linkedin : Improving Job Hunting Experience",
       "sidebarTitle": "Linkedin Case Study",
       "section": "Product & Tech Projects",
