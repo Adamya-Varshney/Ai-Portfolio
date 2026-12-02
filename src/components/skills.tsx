@@ -1,62 +1,57 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { BarChart3, Brain, Code, PenTool, Target, Users, Workflow } from 'lucide-react';
 import { getConfig } from '@/lib/config-loader';
+import SectionDivider from '@/components/SectionDivider';
 
 const CATEGORIES = [
-  { key: 'product_tools', label: 'Product Tools', icon: PenTool, color: '#6366f1' },
-  { key: 'data_ai', label: 'Data & AI', icon: Brain, color: '#8b5cf6' },
-  { key: 'analytics', label: 'Analytics', icon: BarChart3, color: '#10b981' },
-  { key: 'automation', label: 'Automation', icon: Workflow, color: '#f59e0b' },
-  { key: 'vibe_coding', label: 'Vibe Coding', icon: Code, color: '#0ea5e9' },
-  { key: 'pm_skills', label: 'PM Skills', icon: Target, color: '#ef4444' },
-  { key: 'soft_skills', label: 'Soft Skills', icon: Users, color: '#64748b' },
+  { key: 'data_ai', label: 'Data & AI' },
+  { key: 'pm_skills', label: 'PM Skills' },
+  { key: 'product_tools', label: 'Product Tools' },
+  { key: 'analytics', label: 'Analytics' },
+  { key: 'automation', label: 'Automation' },
+  { key: 'vibe_coding', label: 'Vibe Coding' },
+  { key: 'soft_skills', label: 'Soft Skills' },
 ];
-
-const fade = (delay = 0) => ({
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.4, ease: 'easeOut', delay },
-});
 
 export default function Skills() {
   const config = getConfig();
-
   const sections = CATEGORIES
     .map(c => ({ ...c, skills: (config.skills as any)[c.key] as string[] | undefined }))
     .filter(c => c.skills && c.skills.length > 0);
 
   return (
-    <div className="w-full font-sans">
-      <motion.div {...fade(0)} className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900">Skills & Expertise</h2>
-        <p className="text-sm text-gray-500 mt-1">Tools, frameworks, and competencies I work with.</p>
-      </motion.div>
-
-      <div className="space-y-7">
-        {sections.map((section, i) => {
-          const Icon = section.icon;
-          return (
-            <motion.div key={section.key} {...fade(0.04 * i)}>
-              <div className="flex items-center gap-2 mb-3">
-                <span className="flex items-center justify-center h-7 w-7 rounded-lg text-white shrink-0"
-                  style={{ background: section.color }}>
-                  <Icon className="h-3.5 w-3.5" />
-                </span>
-                <h3 className="text-sm font-semibold text-gray-700">{section.label}</h3>
+    <div className="w-full">
+      <SectionDivider label="Skills" />
+      <div className="max-w-[1072px] mx-auto">
+        <h2 className="font-serif text-[44px] sm:text-[60px] leading-[1] tracking-[-0.02em] text-ink text-center mb-10 sm:mb-12">
+          The <i>toolkit.</i>
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {sections.map((section, i) => (
+            <motion.div
+              key={section.key}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.4, delay: 0.03 * i }}
+              className={`rounded-3xl border border-ink/8 bg-white p-6 sm:p-7 ${i === 0 ? 'md:col-span-2' : ''}`}
+            >
+              <div className="flex items-baseline justify-between gap-3 mb-4">
+                <h3 className="font-serif text-[28px] leading-none text-ink">{section.label}</h3>
+                <span className="font-mono text-[11.5px] text-faint tabular-nums">{String(section.skills!.length).padStart(2, '0')}</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {section.skills!.map((skill, idx) => (
-                  <span key={idx}
-                    className="text-xs font-medium px-2.5 py-1 rounded-lg border border-gray-200 bg-white text-gray-600 hover:border-gray-300 transition-colors">
+                {section.skills!.map(skill => (
+                  <span key={skill}
+                    className="text-[13.5px] font-medium px-3 py-1.5 rounded-full border border-ink/10 bg-card-grey/70 text-ink-2">
                     {skill}
                   </span>
                 ))}
               </div>
             </motion.div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </div>
   );

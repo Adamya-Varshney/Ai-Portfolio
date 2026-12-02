@@ -6,7 +6,7 @@ import { fromSlug } from '@/lib/project-slug';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import {
-  ArrowLeft, ExternalLink, Calendar, Tag,
+  ArrowLeft, ExternalLink, Tag,
   Layers, ChevronRight, FileText, Target, Lightbulb, Workflow
 } from 'lucide-react';
 
@@ -45,23 +45,23 @@ export default function ProjectPage() {
   const links: { name: string; url: string }[] = project.links ?? [];
 
   return (
-    <div className="min-h-screen w-full font-sans bg-gray-50">
+    <div className="grid-paper min-h-screen w-full font-sans text-ink">
 
       {/* Sticky nav */}
-      <div className="sticky top-0 z-40 bg-white/95 border-b border-gray-200 backdrop-blur-sm">
+      <div className="sticky top-0 z-40 bg-white/75 border-b border-ink/8 backdrop-blur-xl">
         <div className="w-full px-6 sm:px-10 py-3 flex items-center justify-between gap-4">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors shrink-0"
+            className="flex items-center gap-1.5 rounded-full border border-ink/12 bg-white px-3.5 py-1.5 text-[13px] font-medium text-ink-2 hover:bg-ink hover:text-white transition-colors shrink-0"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
           </button>
 
-          <div className="hidden sm:flex items-center gap-1.5 text-xs text-gray-400 min-w-0">
+          <div className="hidden sm:flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-faint min-w-0">
             <span className="font-medium">Projects</span>
             <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-            <span className="text-gray-700 font-semibold truncate">{project.sidebarTitle || project.title}</span>
+            <span className="text-ink-2 truncate">{project.sidebarTitle || project.title}</span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -69,15 +69,13 @@ export default function ProjectPage() {
               l.name === 'Deck' && hasDeck ? (
                 <button key={l.name}
                   onClick={() => document.getElementById('project-deck')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="flex items-center gap-1.5 text-xs font-semibold rounded-lg px-3 py-1.5 transition-colors"
-                  style={{ background: accentBg, color: accent }}>
+                  className="flex items-center gap-1.5 text-[13px] font-semibold rounded-full px-3.5 py-1.5 bg-ink text-white hover:bg-ink-2 transition-colors">
                   <FileText className="h-3.5 w-3.5" />
                   {l.name}
                 </button>
               ) : (
                 <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs font-semibold rounded-lg px-3 py-1.5 transition-colors"
-                  style={{ background: accentBg, color: accent }}>
+                  className="flex items-center gap-1.5 text-[13px] font-semibold rounded-full px-3.5 py-1.5 bg-ink text-white hover:bg-ink-2 transition-colors">
                   <ExternalLink className="h-3.5 w-3.5" />
                   {l.name}
                 </a>
@@ -95,8 +93,8 @@ export default function ProjectPage() {
         className="w-full relative"
       >
         {project.imageFit === 'full' ? (
-          <div className="w-full bg-gray-950 px-0 sm:px-10 sm:py-10">
-            <div className="relative w-full max-w-6xl mx-auto aspect-[16/9] sm:rounded-2xl overflow-hidden sm:shadow-2xl sm:ring-1 sm:ring-white/10">
+          <div className="w-full px-0 sm:px-10 sm:pt-10">
+            <div className="relative w-full max-w-6xl mx-auto aspect-[16/9] sm:rounded-[28px] overflow-hidden bg-gray-950 sm:shadow-[0_24px_70px_rgba(16,20,27,0.22)] sm:ring-1 sm:ring-ink/10">
               <Image src={project.images[0].src} alt={project.title} fill className="object-cover" priority sizes="(min-width: 1280px) 1152px, 100vw" />
               {project.isLive && (
                 <span className="absolute top-4 left-4 flex items-center gap-1.5 text-xs px-3 py-1 rounded-full font-semibold shadow-sm"
@@ -154,19 +152,12 @@ export default function ProjectPage() {
           transition={{ duration: 0.35, delay: 0.1 }}
           className="mb-10"
         >
-          <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2 px-3 py-1 rounded-full"
-            style={{ background: accentBg, color: accent }}>
-            {project.category ?? project.section}
-          </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight mb-3">
+          <p className="font-mono text-[12.5px] uppercase tracking-[0.08em] text-faint mb-3">
+            {[project.category ?? project.section, project.date].filter(Boolean).join(' · ')}
+          </p>
+          <h1 className="font-serif text-[46px] sm:text-[64px] md:text-[76px] leading-[0.98] tracking-[-0.02em] text-ink">
             {project.title}
           </h1>
-          {project.date && (
-            <div className="flex items-center gap-2 text-sm text-gray-400 font-medium">
-              <Calendar className="h-4 w-4" />
-              {project.date}
-            </div>
-          )}
         </motion.div>
 
         {/* Two-column layout */}
@@ -178,8 +169,8 @@ export default function ProjectPage() {
             {/* Objective */}
             {project.objective && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.15 }}>
-                <SectionCard title="Objective" icon={<Target className="h-5 w-5" />} accent={accent} accentBg={accentBg}>
-                  <p className="text-base text-gray-800 leading-relaxed font-medium">{project.objective}</p>
+                <SectionCard title="Objective" icon={<Target className="h-5 w-5" />}>
+                  <p className="text-[17px] text-ink-2 leading-[1.65]">{project.objective}</p>
                 </SectionCard>
               </motion.div>
             )}
@@ -187,16 +178,15 @@ export default function ProjectPage() {
             {/* Key Insights */}
             {project.keyInsights?.length > 0 && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.2 }}>
-                <SectionCard title="Key Insights" icon={<Lightbulb className="h-5 w-5" />} accent={accent} accentBg={accentBg}>
+                <SectionCard title="Key Insights" icon={<Lightbulb className="h-5 w-5" />}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {project.keyInsights.map((insight: any, i: number) => (
                       <div key={i}
-                        className="flex items-start gap-3.5 rounded-xl p-4 border transition-shadow hover:shadow-sm"
-                        style={{ borderColor: `${accent}22`, background: `${accentBg}88` }}>
+                        className="flex items-start gap-3.5 rounded-2xl p-4 border border-ink/8 bg-gradient-to-b from-white to-card-grey">
                         <span className="text-2xl shrink-0 mt-0.5">{insight.icon}</span>
                         <div>
-                          <p className="text-sm font-bold text-gray-900 mb-1">{insight.label}</p>
-                          <p className="text-sm text-gray-600 leading-relaxed">{insight.text}</p>
+                          <p className="font-serif text-[22px] leading-tight text-ink mb-1">{insight.label}</p>
+                          <p className="text-[14.5px] text-muted-ink leading-[1.6]">{insight.text}</p>
                         </div>
                       </div>
                     ))}
@@ -207,8 +197,8 @@ export default function ProjectPage() {
 
             {/* About */}
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.25 }}>
-              <SectionCard title="About" icon={<Layers className="h-5 w-5" />} accent={accent} accentBg={accentBg}>
-                <p className="text-base text-gray-700 leading-relaxed">{project.description}</p>
+              <SectionCard title="About" icon={<Layers className="h-5 w-5" />}>
+                <p className="text-[16px] text-muted-ink leading-[1.7]">{project.description}</p>
               </SectionCard>
             </motion.div>
 
@@ -220,12 +210,11 @@ export default function ProjectPage() {
             {/* Tech & Tools */}
             {project.techStack?.length > 0 && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.3 }}>
-                <SidebarCard title="Tech & Tools" icon={<Tag className="h-4.5 w-4.5" />} accent={accent} accentBg={accentBg}>
+                <SidebarCard title="Tech & Tools" icon={<Tag className="h-4.5 w-4.5" />}>
                   <div className="flex flex-wrap gap-2">
                     {project.techStack.map((t: string, i: number) => (
                       <span key={i}
-                        className="text-xs rounded-lg px-3 py-1.5 font-semibold border"
-                        style={{ background: accentBg, color: accent, borderColor: `${accent}33` }}>
+                        className="text-[13px] rounded-full px-3 py-1.5 font-medium border border-ink/10 bg-card-grey/70 text-ink-2">
                         {t}
                       </span>
                     ))}
@@ -237,21 +226,19 @@ export default function ProjectPage() {
             {/* Links */}
             {links.length > 0 && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.35 }}>
-                <SidebarCard title="Links" icon={<ExternalLink className="h-4.5 w-4.5" />} accent={accent} accentBg={accentBg}>
+                <SidebarCard title="Links" icon={<ExternalLink className="h-4.5 w-4.5" />}>
                   <div className="flex flex-col gap-2">
                     {links.map((l: any) => (
                       l.name === 'Deck' && hasDeck ? (
                         <button key={l.name}
                           onClick={() => document.getElementById('project-deck')?.scrollIntoView({ behavior: 'smooth' })}
-                          className="flex items-center gap-2 text-sm font-semibold rounded-lg px-4 py-2.5 text-left w-full transition-all hover:brightness-95"
-                          style={{ background: accent, color: '#fff' }}>
+                          className="flex items-center gap-2 text-[14px] font-semibold rounded-full px-4 py-2.5 text-left w-full bg-ink text-white hover:bg-ink-2 transition-colors">
                           <FileText className="h-4 w-4 shrink-0" />
                           {l.name}
                         </button>
                       ) : (
                         <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-sm font-semibold rounded-lg px-4 py-2.5 border transition-all hover:shadow-sm"
-                          style={{ borderColor: `${accent}44`, color: accent, background: accentBg }}>
+                          className="flex items-center gap-2 text-[14px] font-semibold rounded-full px-4 py-2.5 border border-ink/12 bg-white text-ink-2 hover:bg-ink hover:text-white transition-colors">
                           <ExternalLink className="h-4 w-4 shrink-0" />
                           {l.name}
                         </a>
@@ -267,15 +254,15 @@ export default function ProjectPage() {
 
         {project.diagrams?.length > 0 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.4 }} className="mt-8">
-            <SectionCard title="Architecture & Workflows" icon={<Workflow className="h-5 w-5" />} accent={accent} accentBg={accentBg}>
+            <SectionCard title="Architecture & Workflows" icon={<Workflow className="h-5 w-5" />}>
               <div className="space-y-8">
                 {project.diagrams.map((d: { src: string; alt: string; caption?: string }) => (
                   <figure key={d.src}>
                     <a href={d.src} target="_blank" rel="noopener noreferrer"
-                      className="block rounded-xl overflow-hidden border border-gray-200 hover:shadow-md transition-shadow">
+                      className="block rounded-2xl overflow-hidden ring-1 ring-ink/10 hover:shadow-[0_12px_40px_rgba(16,20,27,0.12)] transition-shadow">
                       <img src={d.src} alt={d.alt} className="w-full h-auto block" loading="lazy" />
                     </a>
-                    {d.caption && <figcaption className="text-sm text-gray-500 mt-2.5">{d.caption}</figcaption>}
+                    {d.caption && <figcaption className="text-[14px] leading-[1.6] text-muted-ink mt-3">{d.caption}</figcaption>}
                   </figure>
                 ))}
               </div>
@@ -286,16 +273,11 @@ export default function ProjectPage() {
         {/* Deck — full width below columns */}
         {hasDeck && (
           <motion.div id="project-deck" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.4 }} className="mt-8">
-            <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-200"
-                style={{ background: accentBg }}>
-                <div className="flex items-center gap-2.5">
-                  <FileText className="h-4.5 w-4.5" style={{ color: accent }} />
-                  <span className="text-sm font-bold" style={{ color: accent }}>Project Deck</span>
-                </div>
+            <div className="rounded-[24px] overflow-hidden border border-ink/8 bg-white">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-ink/8">
+                <span className="font-serif text-[26px] leading-none text-ink">Project deck</span>
                 <a href={project.embedUrl} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg text-white transition-colors hover:brightness-90"
-                  style={{ background: accent }}>
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 text-[13px] font-semibold rounded-full bg-ink text-white hover:bg-ink-2 transition-colors">
                   <ExternalLink className="h-3.5 w-3.5" />
                   Full screen
                 </a>
@@ -315,32 +297,32 @@ export default function ProjectPage() {
   );
 }
 
-function SectionCard({ title, icon, accent, accentBg, children }: {
-  title: string; icon: React.ReactNode; accent: string; accentBg: string; children: React.ReactNode
+function SectionCard({ title, icon, children }: {
+  title: string; icon: React.ReactNode; children: React.ReactNode
 }) {
   return (
-    <div className="rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm">
-      <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100">
-        <span style={{ color: accent }}>{icon}</span>
-        <h2 className="text-sm font-bold uppercase tracking-wider text-gray-700">{title}</h2>
+    <div className="rounded-[24px] bg-white border border-ink/8 overflow-hidden">
+      <div className="flex items-center gap-2.5 px-6 sm:px-7 pt-6">
+        <span className="text-faint [&_svg]:h-4 [&_svg]:w-4">{icon}</span>
+        <h2 className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">{title}</h2>
       </div>
-      <div className="px-6 py-5">
+      <div className="px-6 sm:px-7 pt-4 pb-6 sm:pb-7">
         {children}
       </div>
     </div>
   );
 }
 
-function SidebarCard({ title, icon, accent, accentBg, children }: {
-  title: string; icon: React.ReactNode; accent: string; accentBg: string; children: React.ReactNode
+function SidebarCard({ title, icon, children }: {
+  title: string; icon: React.ReactNode; children: React.ReactNode
 }) {
   return (
-    <div className="rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm">
-      <div className="flex items-center gap-2.5 px-5 py-3.5 border-b border-gray-100">
-        <span style={{ color: accent }}>{icon}</span>
-        <h3 className="text-xs font-bold uppercase tracking-wider text-gray-700">{title}</h3>
+    <div className="rounded-[24px] bg-white border border-ink/8 overflow-hidden">
+      <div className="flex items-center gap-2 px-5 pt-5">
+        <span className="text-faint [&_svg]:h-3.5 [&_svg]:w-3.5">{icon}</span>
+        <h3 className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-faint">{title}</h3>
       </div>
-      <div className="px-5 py-4">
+      <div className="px-5 pt-3.5 pb-5">
         {children}
       </div>
     </div>

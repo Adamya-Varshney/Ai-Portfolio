@@ -1,197 +1,135 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { MapPin, Briefcase, TrendingUp, Users, Zap } from 'lucide-react';
+import { MapPin, Sparkles, Rocket, Users, LineChart } from 'lucide-react';
 import { profileInfo } from '@/lib/config-loader';
 import Image from 'next/image';
+import SectionDivider from '@/components/SectionDivider';
 
 const socials = [
-  {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/adamya-varshney15/',
-    bg: '#0a66c2',
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-4 w-4 fill-white">
-        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'GitHub',
-    href: 'https://github.com/Adamya-Varshney',
-    bg: '#24292e',
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-4 w-4 fill-white">
-        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Kaggle',
-    href: 'https://www.kaggle.com/adam23082july',
-    bg: '#20beff',
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-4 w-4 fill-white">
-        <path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.334" />
-      </svg>
-    ),
-  },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/adamya-varshney15/' },
+  { name: 'GitHub', href: 'https://github.com/Adamya-Varshney' },
+  { name: 'Kaggle', href: 'https://www.kaggle.com/adam23082july' },
 ];
 
 const fade = (delay = 0) => ({
-  initial: { opacity: 0, y: 12 },
+  initial: { opacity: 0, y: 14 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.4, ease: 'easeOut', delay },
+  transition: { duration: 0.5, ease: 'easeOut' as const, delay },
 });
 
 const stats = [
-  { value: '3.5+', label: 'Years PM experience' },
+  { value: '3.5+', label: 'Years in product' },
   { value: '₹100Cr+', label: 'Monthly revenue owned' },
   { value: '17%', label: 'Retention lift' },
-  { value: '3000+', label: 'New sellers onboarded' },
+  { value: '3000+', label: 'Sellers onboarded' },
 ];
 
 const highlights = [
-  {
-    icon: <Zap className="h-4 w-4" />,
-    title: 'AI & Agentic Products',
-    desc: 'End-to-end RAG pipelines, multi-agent orchestration, and AI-driven CRMs.',
-    color: '#6366f1',
-  },
-  {
-    icon: <TrendingUp className="h-4 w-4" />,
-    title: '0-to-N Builder',
-    desc: 'Full product lifecycles from MVP to market expansion for B2B & D2C.',
-    color: '#0ea5e9',
-  },
-  {
-    icon: <Users className="h-4 w-4" />,
-    title: 'Cross-functional Lead',
-    desc: 'Quantifiable impact with a customer-first, data-first mindset.',
-    color: '#10b981',
-  },
-  {
-    icon: <Briefcase className="h-4 w-4" />,
-    title: 'GTM & Analytics',
-    desc: 'GTM strategy and marketing analytics driving measurable growth.',
-    color: '#f59e0b',
-  },
+  { icon: Sparkles, eyebrow: '01 · AI', title: 'AI & Agentic Products', desc: 'End-to-end RAG pipelines, multi-agent orchestration, and AI-driven CRMs.' },
+  { icon: Rocket, eyebrow: '02 · Build', title: '0-to-N Builder', desc: 'Full product lifecycles from MVP to market expansion for B2B & D2C.' },
+  { icon: Users, eyebrow: '03 · Lead', title: 'Cross-functional Lead', desc: 'Quantifiable impact with a customer-first, data-first mindset.' },
+  { icon: LineChart, eyebrow: '04 · Grow', title: 'GTM & Analytics', desc: 'GTM strategy and marketing analytics driving measurable growth.' },
 ];
 
 const timeline = [
-  { role: 'Assistant Product Manager', org: 'IndiaMART InterMESH', period: 'Jun 2025 – Present', current: true },
-  { role: 'Product Management Intern — AIMERS Platform', org: 'Escafate', period: 'Nov 2023 – Feb 2024', current: false },
-  { role: 'Product Content Development', org: 'CL Educate Ltd', period: 'Jun 2022 – Apr 2023', current: false },
-  { role: 'Product & Content Strategy Associate', org: 'Unacademy', period: 'Feb 2021 – May 2022', current: false },
+  { role: 'Assistant Product Manager', org: 'IndiaMART InterMESH', period: 'Jun 2025 — Present', current: true },
+  { role: 'Product Management Intern, AIMERS Platform', org: 'Escafate', period: 'Nov 2023 — Feb 2024', current: false },
+  { role: 'Product Content Development', org: 'CL Educate Ltd', period: 'Jun 2022 — Apr 2023', current: false },
+  { role: 'Product & Content Strategy Associate', org: 'Unacademy', period: 'Feb 2021 — May 2022', current: false },
 ];
 
 export function Presentation() {
   const profile = profileInfo;
+  const firstName = profile.name.split(' ')[0];
 
   return (
-    <div className="w-full font-sans flex flex-col gap-14">
-
-      {/* Hero — centered */}
-      <motion.div {...fade(0)} className="flex flex-col items-center text-center gap-5 pt-6">
-        {/* Avatar */}
-        <div className="h-28 w-28 rounded-full overflow-hidden border-4 border-white shadow-lg ring-1 ring-gray-200">
-          <Image src="/profile.png" alt={profile.name} fill={false}
-            width={112} height={112}
-            className="object-cover object-[center_top_-5%] w-full h-full" />
+    <div className="w-full flex flex-col">
+      {/* Hero */}
+      <motion.div {...fade(0)} className="relative flex flex-col items-center text-center gap-6 pt-[150px] sm:pt-[200px] pb-16 sm:pb-24 px-2">
+        <div className="pointer-events-none absolute inset-x-0 top-[180px] h-64 -z-10">
+          <div className="blob absolute left-[18%] top-10 h-40 w-40 rounded-full bg-[#ffb48a]/35 blur-3xl" />
+          <div className="blob absolute right-[20%] top-0 h-44 w-44 rounded-full bg-[#9fb7ff]/35 blur-3xl" style={{ animationDelay: '-6s' }} />
+          <div className="blob absolute left-[46%] top-24 h-36 w-36 rounded-full bg-[#b7f0cf]/40 blur-3xl" style={{ animationDelay: '-10s' }} />
         </div>
 
-        {/* Name + badge */}
-        <div>
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-1">
-            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight leading-tight">{profile.name}</h1>
-          </div>
-          <p className="text-base font-medium text-gray-500">{(profile as any).title ?? 'Product Manager'}</p>
-          <div className="flex items-center justify-center gap-1 text-xs text-gray-400 mt-1">
-            <MapPin className="h-3 w-3" />
-            <span>{profile.location}</span>
-          </div>
-        </div>
+        <h1 className="font-serif text-[52px] leading-[0.95] sm:text-[80px] tracking-[-0.02em] text-ink flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
+          <span>Hi, I&apos;m {firstName}.</span>
+          <span className="inline-block h-14 w-14 sm:h-[72px] sm:w-[72px] rounded-[18px] sm:rounded-[22px] overflow-hidden rotate-[6deg] shadow-[0_10px_30px_rgba(16,20,27,0.18)] ring-2 ring-white">
+            <Image src="/profile.png" alt={profile.name} width={72} height={72} priority className="object-cover object-[center_top_-5%] h-full w-full" />
+          </span>
+        </h1>
 
-        {/* Bio */}
-        <p className="text-sm text-gray-500 leading-relaxed max-w-xl">
-          3.5+ years shipping 0-to-N products across B2B & D2C — from seller growth at IndiaMART to AI-native CRMs, RAG pipelines, and agentic workflows. Open to senior PM roles in AI & digital products.
+        <p className="max-w-[680px] text-[17px] sm:text-[19px] leading-[1.6] text-muted-ink">
+          3.5+ years shipping <b className="font-semibold text-ink-2">0-to-N products</b> across B2B &amp; D2C, from{' '}
+          <b className="font-semibold text-ink-2">seller growth at IndiaMART</b> to{' '}
+          <b className="font-semibold text-ink-2">AI-native CRMs</b>,{' '}
+          <b className="font-semibold text-ink-2">RAG pipelines</b> and{' '}
+          <b className="font-semibold text-ink-2">agentic workflows</b>.
         </p>
 
-        {/* Social links */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[12.5px] text-muted-ink">
+          <span className="flex items-center gap-1.5 rounded-full bg-white/80 border border-ink/10 px-3 py-1.5">
+            <MapPin className="h-3.5 w-3.5" />{profile.location}
+          </span>
+          <span className="flex items-center gap-1.5 rounded-full bg-white/80 border border-ink/10 px-3 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Open to senior PM roles in AI
+          </span>
           {socials.map(s => (
             <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer"
-              title={s.name}
-              className="flex items-center justify-center h-9 w-9 rounded-xl transition-opacity hover:opacity-85"
-              style={{ background: s.bg }}>
-              {s.icon}
+              className="rounded-full bg-white/80 border border-ink/10 px-3 py-1.5 text-ink-2 hover:bg-ink hover:text-white transition-colors">
+              {s.name} ↗
             </a>
           ))}
         </div>
       </motion.div>
 
-      {/* Divider */}
-      <div className="border-t border-gray-100" />
-
-      {/* Stats */}
-      <motion.div {...fade(0.05)} className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {/* Numbers */}
+      <motion.div {...fade(0.08)} className="w-full max-w-[1072px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 mb-20 sm:mb-28">
         {stats.map(s => (
-          <div key={s.value} className="rounded-xl p-5 border border-gray-100 bg-gray-50 text-center">
-            <div className="text-2xl font-bold text-gray-900">{s.value}</div>
-            <div className="text-xs text-gray-500 mt-1 leading-tight">{s.label}</div>
+          <div key={s.label} className="rounded-3xl bg-white border border-ink/8 px-5 py-6 shadow-[0_1px_2px_rgba(16,20,27,0.04)]">
+            <div className="font-serif text-[40px] sm:text-[48px] leading-none tracking-[-0.02em] text-ink">{s.value}</div>
+            <div className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-faint mt-3">{s.label}</div>
           </div>
         ))}
       </motion.div>
 
-      {/* Highlights */}
-      <motion.div {...fade(0.1)}>
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">What I do</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {highlights.map((h, i) => (
-            <div key={i}
-              className="rounded-xl p-4 border border-gray-100 bg-white flex items-start gap-3 hover:border-gray-200 hover:shadow-sm transition-all duration-200"
-            >
-              <span className="flex items-center justify-center h-8 w-8 rounded-lg text-white shrink-0 mt-0.5"
-                style={{ background: h.color }}>
-                {h.icon}
+      {/* What I do */}
+      <SectionDivider label="What I do" />
+      <motion.div {...fade(0.12)} className="w-full max-w-[1072px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 mb-20 sm:mb-28">
+        {highlights.map(h => {
+          const Icon = h.icon;
+          return (
+            <div key={h.title} className="relative overflow-hidden rounded-3xl border border-ink/8 bg-gradient-to-b from-white to-card-grey p-6 sm:p-7">
+              <div className="dot-texture absolute -right-6 -bottom-6 h-36 w-48 opacity-80 [mask-image:radial-gradient(circle_at_bottom_right,#000,transparent_70%)]" />
+              <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-ink/10 text-ink-2 shadow-sm">
+                <Icon className="h-4.5 w-4.5" />
               </span>
-              <div>
-                <p className="text-sm font-semibold text-gray-900 mb-0.5">{h.title}</p>
-                <p className="text-xs text-gray-500 leading-relaxed">{h.desc}</p>
-              </div>
+              <p className="relative font-mono text-[12px] uppercase tracking-[0.06em] text-faint mt-5">{h.eyebrow}</p>
+              <h3 className="relative font-serif text-[30px] sm:text-[34px] leading-[1.05] tracking-[-0.01em] text-ink mt-1.5">{h.title}</h3>
+              <p className="relative text-[15px] leading-[1.6] text-muted-ink mt-2.5 max-w-[420px]">{h.desc}</p>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </motion.div>
 
-      {/* Experience timeline */}
-      <motion.div {...fade(0.15)}>
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-5">Experience</h3>
-        <div className="rounded-xl border border-gray-200 bg-white divide-y divide-gray-100 overflow-hidden">
-          {timeline.map((t, i) => (
-            <div key={i} className="flex items-start gap-4 px-5 py-4">
-              <div className="mt-1 shrink-0">
-                <div className="h-2.5 w-2.5 rounded-full border-2"
-                  style={{
-                    borderColor: t.current ? '#111827' : '#d1d5db',
-                    background: t.current ? '#111827' : 'white',
-                  }} />
+      {/* Experience */}
+      <SectionDivider label="Experience" />
+      <motion.div {...fade(0.16)} className="w-full max-w-[1072px] mx-auto rounded-3xl border border-ink/8 bg-white overflow-hidden">
+        {timeline.map((t, i) => (
+          <div key={i} className={`grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-1 sm:gap-6 px-6 sm:px-8 py-5 sm:py-6 ${i ? 'border-t border-ink/6' : ''}`}>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h3 className="font-serif text-[24px] sm:text-[28px] leading-tight text-ink">{t.role}</h3>
+                {t.current && (
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] rounded-full bg-ink text-white px-2.5 py-0.5">Now</span>
+                )}
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-3">
-                  <div>
-                    <span className="text-sm font-semibold text-gray-900">{t.role}</span>
-                    {t.current && (
-                      <span className="ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-gray-900 text-white">current</span>
-                    )}
-                    <p className="text-xs text-gray-500 mt-0.5">{t.org}</p>
-                  </div>
-                  <span className="text-xs font-bold text-gray-700 sm:shrink-0 tabular-nums">{t.period}</span>
-                </div>
-              </div>
+              <p className="text-[15px] text-muted-ink mt-1">{t.org}</p>
             </div>
-          ))}
-        </div>
+            <span className="font-mono text-[12.5px] text-faint tabular-nums sm:pt-2.5">{t.period}</span>
+          </div>
+        ))}
       </motion.div>
     </div>
   );

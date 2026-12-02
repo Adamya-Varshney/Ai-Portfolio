@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/react"
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -10,10 +10,13 @@ import "./globals.css";
 // or your custom domain). Everything below — canonical, OG, Twitter, JSON-LD — derives from it.
 const siteUrl = "https://adamya-pm.vercel.app/";
 
-// Load Inter font for non-Apple devices
-const inter = Inter({
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
 });
 
 export const metadata: Metadata = {
@@ -165,7 +168,9 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          inter.variable,
+          geist.variable,
+          geistMono.variable,
+          instrumentSerif.variable,
         )}
       >
         <ThemeProvider

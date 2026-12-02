@@ -1,69 +1,52 @@
 'use client';
 
-import { Suspense } from 'react';
 import SiteNav from '@/components/SiteNav';
+import TimeSky from '@/components/TimeSky';
 import Presentation from '@/components/presentation';
 import AllProjects from '@/components/projects/AllProjects';
 import Skills from '@/components/skills';
 import Education from '@/components/Education';
 import { Resume } from '@/components/resume';
 import { Contact } from '@/components/contact';
+import SectionDivider from '@/components/SectionDivider';
 import ChatFloat from '@/components/chat/chat-float';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white font-sans">
+    <div className="grid-paper relative min-h-screen font-sans text-ink overflow-x-clip">
+      <TimeSky />
       <SiteNav />
 
-      {/* Me */}
-      <section id="me" className="w-full px-6 sm:px-12 py-14 sm:py-20">
+      <section id="me" className="relative w-full px-4 sm:px-8">
         <Presentation />
       </section>
 
-      {/* Projects */}
-      <section id="projects" style={{ background: '#f8fafc' }} className="py-14 sm:py-20">
-        <div className="w-full px-6 sm:px-12">
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900">Projects</h2>
-            <p className="text-sm text-gray-500 mt-1">A selection of things I've built and shipped.</p>
-          </div>
-          <AllProjects />
-        </div>
+      <section id="projects" className="w-full px-4 sm:px-8 pt-24 sm:pt-32">
+        <SectionDivider label="Selected work" />
+        <AllProjects />
       </section>
 
-      {/* Skills */}
-      <section id="skills" className="w-full px-6 sm:px-12 py-14 sm:py-20">
+      <section id="skills" className="w-full px-4 sm:px-8 pt-24 sm:pt-32">
         <Skills />
       </section>
 
-      {/* Education */}
-      <section id="education" style={{ background: '#f8fafc' }} className="py-14 sm:py-20">
-        <div className="w-full px-6 sm:px-12">
-          <Education />
-        </div>
+      <section id="education" className="w-full px-4 sm:px-8 pt-24 sm:pt-32">
+        <Education />
       </section>
 
-      {/* Resume */}
-      <section id="resume" className="w-full px-6 sm:px-12 py-14 sm:py-20">
+      <section id="resume" className="w-full px-4 sm:px-8 pt-24 sm:pt-32">
         <Resume />
       </section>
 
-      {/* Contact */}
-      <section id="contact" style={{ background: '#0f172a' }} className="py-14 sm:py-20">
-        <div className="w-full px-6 sm:px-12">
-          <Contact />
-        </div>
+      <section id="contact" className="w-full px-4 sm:px-8 pt-24 sm:pt-32 pb-16">
+        <Contact />
       </section>
 
-      {/* Footer */}
-      <footer style={{ background: '#0f172a', borderTop: '1px solid rgba(255,255,255,0.08)' }}
-        className="py-6 text-center">
-        <p className="text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>
-          © 2025 Adamya Varshney · Built with Next.js
-        </p>
+      <footer className="w-full px-5 sm:px-12 pt-6 pb-40 sm:pb-28 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[12px] text-faint">
+        <span>© {new Date().getFullYear()} Adamya Varshney</span>
+        <span>Built with Next.js · Ask my AI anything</span>
       </footer>
 
-      {/* Floating AI chat */}
       <ChatFloat />
     </div>
   );
