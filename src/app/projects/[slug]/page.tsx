@@ -94,6 +94,23 @@ export default function ProjectPage() {
         transition={{ duration: 0.4 }}
         className="w-full relative"
       >
+        {project.imageFit === 'full' ? (
+          <div className="w-full bg-gray-950 px-0 sm:px-10 sm:py-10">
+            <div className="relative w-full max-w-6xl mx-auto aspect-[16/9] sm:rounded-2xl overflow-hidden sm:shadow-2xl sm:ring-1 sm:ring-white/10">
+              <Image src={project.images[0].src} alt={project.title} fill className="object-cover" priority sizes="(min-width: 1280px) 1152px, 100vw" />
+              {project.isLive && (
+                <span className="absolute top-4 left-4 flex items-center gap-1.5 text-xs px-3 py-1 rounded-full font-semibold shadow-sm"
+                  style={{ background: 'rgba(209,250,229,0.95)', color: '#065f46', border: '1px solid rgba(167,243,208,0.8)' }}>
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                  </span>
+                  Live
+                </span>
+              )}
+            </div>
+          </div>
+        ) : (
         <div className={`w-full relative overflow-hidden ${project.imageFit === 'contain' ? 'aspect-[21/7] bg-white' : 'h-64 sm:h-80 md:h-96 bg-gray-900'}`}>
           {project.images?.[0]?.src ? (
             <Image
@@ -124,6 +141,7 @@ export default function ProjectPage() {
             </span>
           )}
         </div>
+        )}
       </motion.div>
 
       {/* Page body */}

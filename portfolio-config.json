@@ -361,7 +361,7 @@
       "sidebarTitle": "SAM v2",
       "section": "Product & Tech Projects",
       "category": "Agentic AI / Full-Stack",
-      "imageFit": "cover",
+      "imageFit": "full",
       "description": "A production full-stack AI assistant built with Next.js, FastAPI, and LangGraph. SAM v2 ships persistent conversation history (PostgreSQL checkpointer), RAG over user-uploaded PDFs (pgvector), long-term cross-thread user memory, Supabase Auth (email + Google OAuth), real-time SSE streaming, and MCP integrations with Google Drive and GitHub — all deployed on Vercel + Railway.",
       "techStack": [
         "Next.js",
@@ -437,7 +437,7 @@
       "sidebarTitle": "FitSAM",
       "section": "Product & Tech Projects",
       "category": "Agentic AI / Health",
-      "imageFit": "cover",
+      "imageFit": "full",
       "description": "FitSAM is a personal fitness and diet coach agent built as a Claude artifact. It plans each week, nudges on a fixed schedule, and keeps you accountable through chat. Google Sheets, connected over MCP, is the agent's long-term memory: Profile, Weekly Plan, Log and Videos tabs. A two-tier router answers most messages on a fast model and escalates plan rewrites to a stronger planner. Every turn returns structured JSON, so check-ins are logged automatically and plan changes wait for one-tap approval. Scheduled Claude tasks run the weekly loop: Sunday plan generation, morning nudges and evening check-ins. An Android home-screen widget, fed by a key-protected Apps Script endpoint, puts today's plan one glance away.",
       "objective": "Fitness apps hand you a generic plan and then go silent, and most people fall off within weeks. The plan never adapts to missed sessions, travel, injuries or what's actually in the fridge, and logging is tedious. Generic advice also ignores real constraints: a vegetarian diet, a hostel kitchen on weekdays, getting home tired at 7:30 PM. FitSAM closes that gap. It is a coach that plans around your constraints, checks in on schedule, logs from plain-language replies, and rewrites the week when life gets in the way.",
       "techStack": [
