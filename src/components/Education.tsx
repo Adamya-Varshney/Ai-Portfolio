@@ -1,87 +1,58 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { GraduationCap, Trophy, Calendar, BarChart2 } from 'lucide-react';
 import { getConfig } from '@/lib/config-loader';
+import SectionDivider from '@/components/SectionDivider';
 
-const fade = (delay = 0) => ({
+const reveal = (delay = 0) => ({
   initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.4, ease: 'easeOut', delay },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-40px' },
+  transition: { duration: 0.4, delay },
 });
 
 export default function Education() {
   const { education } = getConfig();
+  const degrees = [
+    { ...education.current, score: `CGPA ${education.current.cgpa}`, latest: true },
+    ...(education.previous
+      ? [{ ...education.previous, score: education.previous.percentage ? `Score ${education.previous.percentage}` : '', latest: false }]
+      : []),
+  ];
 
   return (
-    <div className="w-full font-sans">
-      <motion.div {...fade(0)} className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900">Education</h2>
-        <p className="text-sm text-gray-500 mt-1">Academic background and achievements.</p>
-      </motion.div>
-
-      <div className="space-y-4">
-        {/* Current degree */}
-        <motion.div {...fade(0.05)}
-          className="rounded-xl border border-gray-200 bg-white p-5">
-          <div className="flex items-start gap-4">
-            <span className="flex items-center justify-center h-9 w-9 rounded-lg shrink-0 mt-0.5"
-              style={{ background: '#f5f3ff' }}>
-              <GraduationCap className="h-4 w-4" style={{ color: '#7c3aed' }} />
-            </span>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
-                  style={{ background: '#f5f3ff', color: '#7c3aed' }}>Latest</span>
+    <div className="w-full">
+      <SectionDivider label="Education" />
+      <div className="max-w-[1072px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {degrees.map((d: any, i) => (
+            <motion.div key={d.degree} {...reveal(0.05 * i)}
+              className="relative overflow-hidden rounded-3xl border border-ink/8 bg-gradient-to-b from-white to-card-grey p-6 sm:p-8">
+              <div className="dot-texture pointer-events-none absolute -right-4 -bottom-4 h-32 w-44 opacity-70 [mask-image:radial-gradient(circle_at_bottom_right,#000,transparent_70%)]" />
+              <div className="relative flex items-center justify-between gap-3">
+                <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-faint">{d.duration}</span>
+                {d.latest && (
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] rounded-full bg-ink text-white px-2.5 py-0.5">Latest</span>
+                )}
               </div>
-              <h3 className="text-sm font-semibold text-gray-900">{education.current.degree}</h3>
-              <p className="text-xs text-gray-500 mt-0.5">{education.current.institution}</p>
-              <div className="flex flex-wrap gap-4 mt-2 text-xs text-gray-400">
-                <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{education.current.duration}</span>
-                <span className="flex items-center gap-1"><BarChart2 className="h-3 w-3" />CGPA: {education.current.cgpa}</span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+              <h3 className="relative font-serif text-[30px] sm:text-[34px] leading-[1.05] text-ink mt-4">{d.degree}</h3>
+              <p className="relative text-[15px] text-muted-ink mt-2">{d.institution}</p>
+              {d.score && <p className="relative font-mono text-[12.5px] text-ink-2 mt-5">{d.score}</p>}
+            </motion.div>
+          ))}
+        </div>
 
-        {/* Previous degree */}
-        {education.previous && (
-          <motion.div {...fade(0.08)}
-            className="rounded-xl border border-gray-200 bg-white p-5">
-            <div className="flex items-start gap-4">
-              <span className="flex items-center justify-center h-9 w-9 rounded-lg shrink-0 mt-0.5 bg-gray-50">
-                <GraduationCap className="h-4 w-4 text-gray-400" />
-              </span>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-sm font-semibold text-gray-900">{education.previous.degree}</h3>
-                <p className="text-xs text-gray-500 mt-0.5">{education.previous.institution}</p>
-                <div className="flex flex-wrap gap-4 mt-2 text-xs text-gray-400">
-                  <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{education.previous.duration}</span>
-                  {education.previous.percentage && (
-                    <span className="flex items-center gap-1"><BarChart2 className="h-3 w-3" />Score: {education.previous.percentage}</span>
-                  )}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-
-        {/* Achievements */}
-        {education.achievements && education.achievements.length > 0 && (
-          <motion.div {...fade(0.11)}
-            className="rounded-xl border border-gray-200 bg-white p-5">
-            <div className="flex items-center gap-2 mb-4">
-              <Trophy className="h-4 w-4 text-amber-500" />
-              <h3 className="text-sm font-semibold text-gray-900">Academic Achievements</h3>
-            </div>
-            <ul className="space-y-2.5">
+        {education.achievements?.length > 0 && (
+          <motion.div {...reveal(0.1)} className="mt-4 rounded-3xl border border-ink/8 bg-white p-6 sm:p-8">
+            <h3 className="font-serif text-[28px] leading-none text-ink mb-5">Academic achievements</h3>
+            <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
               {education.achievements.map((item: string, i: number) => (
-                <li key={i} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
-                  <span className="text-xs text-gray-600 leading-relaxed">{item}</span>
+                <li key={i} className="flex items-start gap-3 text-[15px] leading-[1.55] text-muted-ink">
+                  <span className="font-mono text-[12px] text-faint pt-1 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{item}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </motion.div>
         )}
       </div>

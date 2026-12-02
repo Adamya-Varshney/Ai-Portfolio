@@ -1,7 +1,8 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, BookOpen, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 import { getConfig } from '@/lib/config-loader';
 import { toSlug } from '@/lib/project-slug';
 import { useRouter } from 'next/navigation';
@@ -16,331 +17,125 @@ const TABS = [
   { id: 'case', label: 'CX & Product Management', section: 'Case Competitions', color: '#16a34a' },
 ];
 
-const SECTION_COLOR: Record<string, string> = {
-  'Product & Tech Projects': '#2563eb',
-  'Business Strategy & GTM Projects': '#dc2626',
-  'Case Competitions': '#16a34a',
-};
-
-function DeckModal({ project, onClose }: { project: any; onClose: () => void }) {
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(project.pageCount ?? null);
-  const [available, setAvailable] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    // Lock body scroll
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = ''; };
-  }, []);
-
-  useEffect(() => {
-    fetch(project.embedUrl, { method: 'HEAD' })
-      .then(r => setAvailable(r.ok))
-      .catch(() => setAvailable(false));
-  }, [project.embedUrl]);
-
-  // Close on Escape
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  }, [onClose]);
-
-  const isPdf = project.embedUrl?.toLowerCase().endsWith('.pdf');
-  const iframeUrl = isPdf && totalPages
-    ? `${project.embedUrl}#page=${page}&toolbar=0&navpanes=0`
-    : `${project.embedUrl}#toolbar=0&navpanes=0`;
-
-  return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
-        onClick={e => { if (e.target === e.currentTarget) onClose(); }}
-      >
-        {/* Backdrop */}
-        <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
-
-        {/* Modal */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          transition={{ duration: 0.2 }}
-          className="relative z-10 w-full max-w-4xl bg-background rounded-2xl shadow-2xl flex flex-col overflow-hidden"
-          style={{ maxHeight: '90vh' }}
-        >
-          {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b shrink-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <BookOpen className="h-4 w-4 text-blue-600 shrink-0" />
-              <span className="text-sm font-semibold text-foreground truncate">{project.title}</span>
-              {totalPages && (
-                <span className="text-xs text-muted-foreground shrink-0">— Page {page} of {totalPages}</span>
-              )}
-            </div>
-            <div className="flex items-center gap-1 shrink-0 ml-2">
-              <a
-                href={project.embedUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground px-2 py-1 rounded-md hover:bg-accent transition-colors"
-              >
-                <Maximize2 className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Full screen</span>
-              </a>
-              <button
-                onClick={onClose}
-                className="flex items-center justify-center h-7 w-7 rounded-full hover:bg-accent transition-colors text-muted-foreground hover:text-foreground"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* PDF area */}
-          <div className="flex-1 min-h-0 bg-muted/30">
-            {available === null && (
-              <div className="h-full flex items-center justify-center">
-                <div className="h-5 w-5 rounded-full border-2 border-blue-600 border-t-transparent animate-spin" />
-              </div>
-            )}
-            {available === false && (
-              <div className="h-full flex flex-col items-center justify-center gap-3 p-8 text-center">
-                <span className="text-2xl">📄</span>
-                <p className="text-sm text-muted-foreground">Deck not yet uploaded.</p>
-                {project.links?.find((l: any) => l.name === 'Deck') && (
-                  <a
-                    href={project.links.find((l: any) => l.name === 'Deck').url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-xs font-semibold text-sky-700 border border-blue-300 rounded-md px-3 py-1.5 hover:bg-indigo-50 transition-colors"
-                  >
-                    <ExternalLink className="h-3 w-3" /> Open in Drive
-                  </a>
-                )}
-              </div>
-            )}
-            {available === true && (
-              <iframe
-                src={iframeUrl}
-                className="w-full h-full"
-                style={{ minHeight: '60vh' }}
-                title={project.title}
-              />
-            )}
-          </div>
-
-          {/* Page controls */}
-          {available === true && isPdf && totalPages && totalPages > 1 && (
-            <div className="flex items-center justify-center gap-3 px-4 py-2.5 border-t shrink-0">
-              <button
-                onClick={() => setPage(p => Math.max(1, p - 1))}
-                disabled={page === 1}
-                className="flex items-center justify-center h-7 w-7 rounded-full hover:bg-accent disabled:opacity-30 transition-colors"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <span className="text-xs text-muted-foreground w-20 text-center">{page} / {totalPages}</span>
-              <button
-                onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-                disabled={page === totalPages}
-                className="flex items-center justify-center h-7 w-7 rounded-full hover:bg-accent disabled:opacity-30 transition-colors"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          )}
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
-  );
-}
-
-function ProjectCard({ project, onViewDeck, navigable }: { project: any; onViewDeck: (p: any) => void; navigable?: boolean }) {
+function ProjectCard({ project, wide }: { project: any; wide: boolean }) {
   const router = useRouter();
   const hasImage = !!project.images?.[0]?.src;
-  const shortDesc = project.description?.length > 130
-    ? project.description.slice(0, 130).trimEnd() + '…'
-    : project.description;
-  const tags = (project.techStack ?? []).slice(0, 4);
+  const href = `/projects/${toSlug(project.title)}`;
+  const contain = project.imageFit === 'contain';
 
   const handleCardClick = (e: React.MouseEvent) => {
-    // Don't navigate if clicking a button/link inside the card
     if ((e.target as HTMLElement).closest('button, a')) return;
-    if (navigable) router.push(`/projects/${toSlug(project.title)}`);
+    router.push(href);
   };
 
-  const accent = SECTION_COLOR[project.section ?? 'Product & Tech Projects'] ?? '#2563eb';
+  const meta = [project.category, project.date].filter(Boolean).join(' · ');
+
+  const image = hasImage && (
+    <div className={`relative aspect-[16/9] overflow-hidden ring-1 ring-ink/10 shadow-[0_12px_40px_rgba(16,20,27,0.14)] ${contain ? 'bg-white' : 'bg-gray-950'} ${
+      wide ? 'rounded-t-[18px] sm:rounded-tr-none sm:rounded-bl-none' : 'rounded-t-[18px]'
+    }`}>
+      <Image
+        src={project.images[0].src}
+        alt={project.images[0].alt ?? project.title}
+        fill
+        sizes={wide ? '(min-width: 1024px) 560px, 100vw' : '(min-width: 768px) 500px, 100vw'}
+        className={`${contain ? 'object-contain' : 'object-cover'} transition-transform duration-700 group-hover:scale-[1.025]`}
+      />
+    </div>
+  );
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
+    <motion.article
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: 0.35, ease: 'easeOut' }}
       onClick={handleCardClick}
-      className={`group rounded-2xl overflow-hidden flex flex-col h-full bg-white border border-gray-200 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${navigable ? 'cursor-pointer' : ''}`}
+      className={`group relative overflow-hidden rounded-[28px] border border-ink/8 bg-gradient-to-b from-white to-card-grey cursor-pointer transition-shadow duration-300 hover:shadow-[0_18px_50px_rgba(16,20,27,0.10)] ${
+        wide ? 'md:col-span-2 grid grid-cols-1 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:items-end' : 'flex flex-col'
+      }`}
     >
-      {/* Cover image */}
-      <div className={`relative shrink-0 overflow-hidden ${project.imageFit === 'contain' ? 'aspect-[16/9] bg-white' : project.imageFit === 'full' ? 'aspect-[16/9] bg-gray-950' : 'h-44 sm:h-48 bg-gray-100'}`}>
-        {hasImage ? (
-          <Image
-            src={project.images[0].src}
-            alt={project.title}
-            fill
-            className={project.imageFit === 'contain' ? 'object-contain' : 'object-cover group-hover:scale-[1.02] transition-transform duration-500'}
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center p-4">
-            <span className="text-sm font-semibold text-gray-300 text-center leading-snug">{project.title}</span>
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+      <div className="dot-texture pointer-events-none absolute right-0 top-0 h-48 w-64 opacity-70 [mask-image:radial-gradient(circle_at_top_right,#000,transparent_70%)]" />
 
-        {project.isLive && (
-          <span className="absolute top-2.5 right-2.5 flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full font-medium"
-            style={{ background: 'rgba(209,250,229,0.92)', color: '#065f46', border: '1px solid rgba(167,243,208,0.8)' }}>
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75"></span>
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+      <div className={`relative flex flex-col gap-3 p-6 sm:p-8 ${wide ? 'sm:self-stretch sm:justify-between' : ''}`}>
+        <div className="flex items-center justify-between gap-3">
+          <span className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-faint truncate">{meta}</span>
+          {project.isLive && (
+            <span className="shrink-0 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-emerald-700 bg-emerald-50 border border-emerald-200/70 rounded-full px-2.5 py-0.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Live
             </span>
-            Live
-          </span>
-        )}
-      </div>
-
-      {/* Accent stripe */}
-      <div className="h-0.5 shrink-0" style={{ background: accent }} />
-
-      {/* Card body */}
-      <div className="flex flex-col gap-2 p-4 flex-1">
-        <div>
-          <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: accent }}>
-            {project.category}
-          </span>
-          <h3 className="text-sm font-semibold text-gray-900 mt-0.5 leading-snug">{project.title}</h3>
+          )}
         </div>
-        <p className="text-xs text-gray-500 leading-relaxed">{shortDesc}</p>
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-auto pt-1">
-            {tags.map((t: string, i: number) => (
-              <span key={i} className="text-[11px] rounded-lg px-2 py-0.5 font-medium bg-gray-100 text-gray-600 border border-gray-200">
-                {t}
-              </span>
-            ))}
-          </div>
-        )}
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {project.links?.map((link: any, i: number) => (
-            <a
-              key={i}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 text-xs font-semibold rounded-md px-2.5 py-1 bg-gray-100 text-gray-700 border border-gray-200 hover:bg-gray-200 transition-colors"
-            >
-              <ExternalLink className="h-3 w-3" />
-              {link.name}
+        <h3 className="font-serif text-[32px] sm:text-[38px] leading-[1.04] tracking-[-0.01em] text-ink">
+          {project.title}
+        </h3>
+        <p className="fade-out-text text-[15px] leading-[1.6] text-muted-ink line-clamp-3 max-w-[520px]">
+          {project.description}
+        </p>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <Link href={href}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white border border-ink/12 px-4 py-2 text-[13px] font-semibold text-ink-2 shadow-[0_1px_2px_rgba(16,20,27,0.05)] group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-colors">
+            Read case study <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+          {project.links?.filter((l: any) => /^https?:/.test(l.url)).slice(0, 2).map((link: any) => (
+            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-[13px] font-medium text-muted-ink hover:text-ink transition-colors">
+              {link.name} <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           ))}
         </div>
       </div>
-    </motion.div>
+
+      {image && (
+        <div className={`relative ${wide ? 'px-6 sm:px-0 sm:pt-8' : 'px-6 sm:px-8 mt-auto'}`}>
+          {image}
+        </div>
+      )}
+    </motion.article>
   );
 }
 
 export default function AllProjects() {
   const [activeTab, setActiveTab] = useState('product');
-  const [activeProject, setActiveProject] = useState<string | null>(null);
-  const [deckProject, setDeckProject] = useState<any | null>(null);
-  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const gridRef = useRef<HTMLDivElement>(null);
-
   const activeSection = TABS.find(t => t.id === activeTab)!.section;
   const projects = ALL_PROJECTS.filter(p => (p.section ?? 'Product & Tech Projects') === activeSection);
-
-  const handleTabChange = (tabId: string) => {
-    setActiveTab(tabId);
-    setActiveProject(null);
-  };
-
-  const scrollToProject = (title: string) => {
-    setActiveProject(title);
-    const el = cardRefs.current[title];
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  };
+  const countFor = (section: string) => ALL_PROJECTS.filter(p => (p.section ?? 'Product & Tech Projects') === section).length;
 
   return (
-    <div className="w-full py-2 flex flex-col gap-3 sm:gap-4">
-      {/* Deck modal */}
-      {deckProject && (
-        <DeckModal project={deckProject} onClose={() => setDeckProject(null)} />
-      )}
-
-      {/* Category tabs */}
-      <div className="flex gap-1 rounded-xl bg-accent/60 p-1 shrink-0 overflow-x-auto scrollbar-none">
-        {TABS.map(tab => (
-          <button
-            key={tab.id}
-            onClick={() => handleTabChange(tab.id)}
-            className={`relative flex-1 min-w-max rounded-lg px-3 py-2 text-xs font-medium transition-all duration-300 leading-tight whitespace-nowrap ${
-              activeTab === tab.id
-                ? 'text-white shadow-lg'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-            style={activeTab === tab.id ? {
-              background: tab.color,
-              boxShadow: `0 2px 10px ${tab.color}40`,
-            } : {}}
-          >
-            {tab.label}
-          </button>
-        ))}
+    <div className="w-full max-w-[1072px] mx-auto flex flex-col gap-6">
+      <div className="flex justify-center">
+        <div role="tablist" aria-label="Project categories"
+          className="glass rounded-[18px] p-1 flex gap-1 max-w-full overflow-x-auto scrollbar-none">
+          {TABS.map(tab => {
+            const on = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                role="tab"
+                aria-selected={on}
+                onClick={() => setActiveTab(tab.id)}
+                className={`shrink-0 flex items-center gap-1.5 rounded-[13px] px-4 py-2 text-[14px] font-medium transition-colors ${
+                  on ? 'bg-ink text-white' : 'text-ink-2 hover:bg-ink/5'
+                }`}
+              >
+                {tab.label}
+                <sup className={`font-mono text-[10.5px] ${on ? 'text-white/60' : 'text-faint'}`}>{countFor(tab.section)}</sup>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Project name chips */}
-      <div className="flex gap-1.5 overflow-x-auto pb-0.5 shrink-0 scrollbar-none">
-        {projects.map(project => (
-          <button
-            key={project.title}
-            onClick={() => scrollToProject(project.title)}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 whitespace-nowrap ${
-              activeProject === project.title
-                ? 'text-white shadow-md'
-                : 'bg-accent/70 text-muted-foreground hover:text-foreground hover:bg-accent'
-            }`}
-            style={activeProject === project.title ? {
-              background: TABS.find(t => t.id === activeTab)?.color ?? '#2563eb',
-              boxShadow: `0 1px 8px ${TABS.find(t => t.id === activeTab)?.color ?? '#2563eb'}50`,
-            } : {}}
-          >
-            {project.sidebarTitle || project.title}
-          </button>
-        ))}
-      </div>
-
-      {/* Project grid — single column for product tab, 2-col for others */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTab}
-          ref={gridRef}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
-          className={`grid gap-4 ${activeTab === 'product' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}
+          transition={{ duration: 0.18 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
-          {projects.map(project => (
-            <div
-              key={project.title}
-              ref={el => { cardRefs.current[project.title] = el; }}
-            >
-              <ProjectCard project={project} onViewDeck={setDeckProject} navigable={true} />
-            </div>
+          {projects.map((project, i) => (
+            <ProjectCard key={project.title} project={project} wide={i % 3 === 0} />
           ))}
         </motion.div>
       </AnimatePresence>
