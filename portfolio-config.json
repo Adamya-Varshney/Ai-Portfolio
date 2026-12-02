@@ -765,6 +765,96 @@
       "accentColor": "#b4f25b"
     },
     {
+      "title": "Rapido : Trust and Pickup Proposals",
+      "sidebarTitle": "Rapido",
+      "section": "Product & Tech Projects",
+      "category": "PM Case Study / Trust & Safety",
+      "imageFit": "full",
+      "description": "A product teardown and feature spec for Rapido built around two moments where the app asks riders to commit without evidence. Feature 1 turns the Rated by Women badge from a claim into proof: it explains the tier before booking (R2), shows a score, rater count and complaints on the badge (R1), and asks women \"Did you feel safe?\" after the ride (R4). Feature 2, Faster Captain Available, upgrades Change my captain: when a pickup is going badly the app offers a nearer captain at the same fare, holds the current one until the swap confirms, notifies the swapped-out captain with no score impact, and charges a warned ₹50 late-cancel fee paid to the captain. The case is backed by first-hand app observation, secondary research on women's safety and cancellations, a competitor comparison and a measurement plan.",
+      "objective": "Two decision points break trust in Rapido today. Before the ride, a woman riding pillion behind a stranger is asked to trust \"Rated by Women\" without a score, a count or the criteria, and only after she has booked. After the match, a far-away or stuck captain leaves the rider waiting blind or cancelling and rebooking, while the captain loses fuel to a cancellation he never hears about. Women-captain supply can't meet women's demand soon (about 7% of captains even at the 2 lakh target), so trust has to come from the male captains already on the road.",
+      "techStack": [
+        "Product Teardown",
+        "Feature Spec",
+        "Trust & Safety",
+        "Marketplace Design",
+        "Secondary Research",
+        "Competitor Analysis",
+        "Concept Mockups",
+        "A/B Test Design"
+      ],
+      "date": "2026",
+      "status": "Completed",
+      "featured": true,
+      "embedUrl": "/projects/Rapido_Trust_and_Pickup_Proposals.pdf",
+      "links": [
+        {
+          "name": "Deck",
+          "url": "/projects/Rapido_Trust_and_Pickup_Proposals.pdf"
+        },
+        {
+          "name": "Prototype",
+          "url": "https://claude.ai/artifact/UVjE8VYN4ZDVbFK8kdrPNo"
+        }
+      ],
+      "images": [
+        {
+          "src": "/projects/rapido.png",
+          "alt": "Rapido trust and pickup proposals: swap offer and Rated by Women proof sheet mockups"
+        }
+      ],
+      "diagramsTitle": "Context & Mockups",
+      "diagrams": [
+        {
+          "src": "/projects/rapido-today.png",
+          "alt": "What the Rapido app does today at each moment and the gap it leaves",
+          "caption": "What the app does today, observed first-hand: each moment, the gap it leaves, and which proposal (F1 · R2/R1/R4 or F2) closes it."
+        },
+        {
+          "src": "/projects/rapido-feature1-mockups.png",
+          "alt": "Feature 1 mockups: Rated by Women explainer, proof chip and sheet, and post-ride safety question",
+          "caption": "Feature 1, Rated by Women: explain the tier before booking (R2), put proof on the badge, \"4.9 from 212 women riders\" (R1), and ask women whether they felt safe after the ride (R4). Figures are illustrative."
+        },
+        {
+          "src": "/projects/rapido-feature2-mockups.png",
+          "alt": "Feature 2 mockups: swap offer, swap confirmed and late-cancel warning",
+          "caption": "Feature 2, Faster captain available: a same-fare offer cuts a 12-minute wait to 6, the swap carries no penalty and the first captain is notified, and a late cancel costs ₹50 paid to the captain, with a warning first."
+        }
+      ],
+      "keyInsights": [
+        {
+          "icon": "🧭",
+          "label": "One theme, two moments",
+          "text": "At both decision points the app asks for commitment without showing evidence: who is coming before the ride, and when he will arrive after the match."
+        },
+        {
+          "icon": "👩",
+          "label": "Why the badge matters",
+          "text": "~35% of riders in Rapido's largest city are women, but women captains would be ~7% even at the 2 lakh target. Rated by Women is the only answer that scales on today's supply."
+        },
+        {
+          "icon": "🏷️",
+          "label": "F1 · proof, not a claim",
+          "text": "R2 explains the tier before booking, R1 shows score, count and complaints on the badge, R4 asks \"Did you feel safe?\". All three are low-effort quick wins with no price premium."
+        },
+        {
+          "icon": "🔁",
+          "label": "F2 · swap, not rebook",
+          "text": "Offered when the ETA is 10+ min or stuck, only if 3+ min faster at the same fare. A 30-second hold, 2 swaps a day, and the first captain is notified with no score impact."
+        },
+        {
+          "icon": "📊",
+          "label": "Research-backed",
+          "text": "95% of Uber's female riders in India cite safety as the top reason to ride; 85% of Bengaluru respondents want penalties for drivers who cancel after accepting."
+        },
+        {
+          "icon": "🧪",
+          "label": "How we'd know",
+          "text": "F1: women riders' 4-week repeat rate, A/B testing the proof chip. F2: pickup time (median, P90) in a two-metro bike pilot that pauses if swap success drops below 80%."
+        }
+      ],
+      "accentColor": "#ffc727"
+    },
+    {
       "title": "Pocket",
       "section": "Product & Tech Projects",
       "category": "AI / FinTech",
