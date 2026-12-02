@@ -680,6 +680,91 @@
       "accentColor": "#fc4c02"
     },
     {
+      "title": "Matiks : Keeping the Daily Streak Alive",
+      "sidebarTitle": "Matiks",
+      "section": "Product & Tech Projects",
+      "category": "PM Case Study / Retention",
+      "imageFit": "full",
+      "description": "A product improvement case study on Matiks, the app that turns mental math into a competitive sport. With fresh funding and Jelo, its new game builder, about to drive acquisition, the case optimises for retention of the core player base in India on mobile. It picks working professionals on a daily brain jog as the persona and scores six pain points with Impact = 0.6 × Severity + 0.4 × Frequency against build effort. It then designs three prioritised solutions: Comeback Mode (P0), a Brain Gains progress card (P1) and a personal daily Jelo game (P2, moonshot), each with mockups, trade-offs and a metric plan.",
+      "objective": "Matiks is about to spend on growth, and every new user lands in the same core loop. The biggest leak in that loop: miss one day and the home screen shows a streak of 0, 0 XP and 0/7 challenges, telling a lapsing user they're behind on everything. Loss aversion only works while there is something left to lose. The goal: keep working professionals' daily habit alive through a missed day, and give them a visible reason to come back.",
+      "techStack": [
+        "Product Strategy",
+        "Retention",
+        "Persona Selection",
+        "Prioritization Framework",
+        "Habit Design",
+        "Mobile UX",
+        "Mockups",
+        "Metrics Design"
+      ],
+      "date": "2026",
+      "status": "Completed",
+      "featured": true,
+      "embedUrl": "/projects/Matiks_Product_Improvement_Case_Study.pdf",
+      "links": [
+        {
+          "name": "Deck",
+          "url": "/projects/Matiks_Product_Improvement_Case_Study.pdf"
+        },
+        {
+          "name": "Prototype",
+          "url": "https://claude.ai/artifact/5NkNHJjux6b1ooCQK9z4cw"
+        }
+      ],
+      "images": [
+        {
+          "src": "/projects/matiks.png",
+          "alt": "Matiks retention case study: Comeback Mode and Brain Gains mockups"
+        }
+      ],
+      "diagramsTitle": "Prioritization & Mockups",
+      "diagrams": [
+        {
+          "src": "/projects/matiks-prioritization.png",
+          "alt": "Matiks pain points scored by impact and effort",
+          "caption": "Six pain points scored with Impact = 0.6 × Severity + 0.4 × Frequency, then placed by effort. \"Missed day resets all\" ranks first at 4.20; the 60/40 weighting lets a costly-but-rare problem outrank a frequent-but-trivial one."
+        },
+        {
+          "src": "/projects/matiks-mockups.png",
+          "alt": "Matiks retention mockups: Comeback Mode, Brain Gains card and daily Jelo game",
+          "caption": "P0 Comeback Mode replaces three zeros with one action; P1 Brain Gains shows 30-day skill change with one tap to train the weakest area; P2 (moonshot) has Jelo build a daily game aimed at that weak spot."
+        }
+      ],
+      "keyInsights": [
+        {
+          "icon": "🎯",
+          "label": "Goal and scope",
+          "text": "Retention of the core player base, on the player side, in India on mobile. Funding and the Jelo launch mean acquisition spend is about to rise, so a leaky loop wastes it."
+        },
+        {
+          "icon": "🧑‍💼",
+          "label": "Persona",
+          "text": "Working professionals on a daily brain jog, chosen over exam-prep students and mathletes: streaks, daily challenges and one-minute duels are built for them, and they churn when life gets busy."
+        },
+        {
+          "icon": "🕳️",
+          "label": "The biggest leak (4.20)",
+          "text": "Miss one day and the home screen reads as failure: streak 0, 0 XP, 0/7 together tell a lapsing user they're behind on everything."
+        },
+        {
+          "icon": "🔁",
+          "label": "P0 · Comeback Mode",
+          "text": "Hide the empty counters, show one action (\"Play 1 duel to restart your streak\") and give a weekly freeze earned by 3 duels. Trade-off: slightly weaker loss aversion for committed players."
+        },
+        {
+          "icon": "🧠",
+          "label": "P1 · Brain Gains, P2 · daily Jelo",
+          "text": "Show 30-day change in speed, accuracy, memory and percentile, never \"IQ\". The moonshot has Jelo build a daily game from the weakest skill, with generation cost as the named risk."
+        },
+        {
+          "icon": "📏",
+          "label": "North Star",
+          "text": "Weekly users completing 3+ workouts, over DAU (inflated by notifications) and average streak. L1: 7-day comeback rate. Guardrails: notification opt-outs, bot matches, duel abandonment."
+        }
+      ],
+      "accentColor": "#b4f25b"
+    },
+    {
       "title": "Pocket",
       "section": "Product & Tech Projects",
       "category": "AI / FinTech",
