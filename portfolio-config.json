@@ -532,7 +532,7 @@
     {
       "title": "Linkedin : Improving Job Hunting Experience",
       "sidebarTitle": "Linkedin Case Study",
-      "section": "Product & Tech Projects",
+      "section": "Product Case Studies",
       "category": "Product Case Study / AI",
       "description": "A PM case study focused on improving the job-hunting experience for Active Job Seekers on LinkedIn. Identified 'unresponsive DMs' as the top pain point causing seeker churn, then designed a native Referral Request loop — a structured 3-part MVP (request creation, feed-surface delivery, and follow-through automation) that closes the gap between cold outreach and actual referrals. Includes network effect mapping, pain point prioritization, solution scoping, mockups, and a metrics framework.",
       "techStack": [
@@ -597,7 +597,7 @@
     {
       "title": "Strava : Monetizing Working Professionals",
       "sidebarTitle": "Strava",
-      "section": "Product & Tech Projects",
+      "section": "Product Case Studies",
       "category": "PM Case Study / Monetization",
       "imageFit": "full",
       "description": "A product case study on converting more Strava users to paid, focused on working professionals. It splits the audience into busy professionals with families, commuters living away from home (the prioritized segment) and remote workers, then maps seven reasons they don't pay, from not knowing safe local routes to the perceived limited value of paid features. Four solution areas are scored on impact and effort. The two quick wins, Workplace Routes & Local Discovery and Premium Insights, are designed as concept mockups on Strava's existing Maps and Progress screens, with paywalls triggered by the user's own runs and goals rather than a generic feature list.",
@@ -682,7 +682,7 @@
     {
       "title": "Matiks : Keeping the Daily Streak Alive",
       "sidebarTitle": "Matiks",
-      "section": "Product & Tech Projects",
+      "section": "Product Case Studies",
       "category": "PM Case Study / Retention",
       "imageFit": "full",
       "description": "A product improvement case study on Matiks, the app that turns mental math into a competitive sport. With fresh funding and Jelo, its new game builder, about to drive acquisition, the case optimises for retention of the core player base in India on mobile. It picks working professionals on a daily brain jog as the persona and scores six pain points with Impact = 0.6 × Severity + 0.4 × Frequency against build effort. It then designs three prioritised solutions: Comeback Mode (P0), a Brain Gains progress card (P1) and a personal daily Jelo game (P2, moonshot), each with mockups, trade-offs and a metric plan.",
@@ -767,7 +767,7 @@
     {
       "title": "Rapido : Trust and Pickup Proposals",
       "sidebarTitle": "Rapido",
-      "section": "Product & Tech Projects",
+      "section": "Product Case Studies",
       "category": "PM Case Study / Trust & Safety",
       "imageFit": "full",
       "description": "A product teardown and feature spec for Rapido built around two moments where the app asks riders to commit without evidence. Feature 1 turns the Rated by Women badge from a claim into proof: it explains the tier before booking (R2), shows a score, rater count and complaints on the badge (R1), and asks women \"Did you feel safe?\" after the ride (R4). Feature 2, Faster Captain Available, upgrades Change my captain: when a pickup is going badly the app offers a nearer captain at the same fare, holds the current one until the swap confirms, notifies the swapped-out captain with no score impact, and charges a warned ₹50 late-cancel fee paid to the captain. The case is backed by first-hand app observation, secondary research on women's safety and cancellations, a competitor comparison and a measurement plan.",
@@ -1101,7 +1101,7 @@
     },
     {
       "title": "Zomato : Farm Fresh",
-      "section": "Product & Tech Projects",
+      "section": "Product Case Studies",
       "category": "Product Case Study / D2C",
       "description": "A farm-to-table feature concept for Zomato ('Farm Fresh' / BiteBox) connecting users with fresh local produce.",
       "techStack": [
@@ -1165,7 +1165,7 @@
     },
     {
       "title": "OpenAI : Project TAGs",
-      "section": "Product & Tech Projects",
+      "section": "Product Case Studies",
       "category": "Product Case Study / AI",
       "description": "A feature concept that adds tagging and organization to ChatGPT Projects for faster workspace navigation.",
       "techStack": [
