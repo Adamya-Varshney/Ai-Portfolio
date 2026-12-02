@@ -475,6 +475,21 @@
           "caption": "Architecture: interfaces, a two-tier agent core with an action layer, and Google Sheets + scheduled tasks as memory and automation."
         },
         {
+          "src": "/projects/fitsam-chat-routing.webp",
+          "alt": "FitSAM chat message routing workflow",
+          "caption": "Chat routing: the quick-tier router triages each message. Planning requests escalate to the deep planner (user confirms, then the Weekly Plan updates and the change is logged for Sunday); everything else gets a reply plus a log upsert in the same call."
+        },
+        {
+          "src": "/projects/fitsam-daily-nudge.webp",
+          "alt": "FitSAM daily nudge and check-in workflow",
+          "caption": "Daily nudges (7:31 AM · 6:57 PM): read today's plan, compose a firm-tone nudge, push it to the phone, parse the free-text check-in into a log row, and preview the next day."
+        },
+        {
+          "src": "/projects/fitsam-weekly-plan.webp",
+          "alt": "FitSAM Sunday weekly plan generation workflow",
+          "caption": "Sunday 7:33 AM planner: review last week's adherence, fold in plan changes made in chat, generate a 7-day gym + meal plan, append and verify the write, then push a summary."
+        },
+        {
           "src": "/projects/fitsam-workflow.png",
           "alt": "FitSAM workflows",
           "caption": "Workflows: the weekly coaching loop driven by scheduled tasks, and per-message routing between the quick responder and the planner."
