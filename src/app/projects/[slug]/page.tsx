@@ -7,7 +7,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import {
   ArrowLeft, ExternalLink, Calendar, Tag,
-  Layers, ChevronRight, FileText, Target, Lightbulb
+  Layers, ChevronRight, FileText, Target, Lightbulb, Workflow
 } from 'lucide-react';
 
 const config = getConfig();
@@ -246,6 +246,24 @@ export default function ProjectPage() {
 
           </div>
         </div>
+
+        {project.diagrams?.length > 0 && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.4 }} className="mt-8">
+            <SectionCard title="Architecture & Workflows" icon={<Workflow className="h-5 w-5" />} accent={accent} accentBg={accentBg}>
+              <div className="space-y-8">
+                {project.diagrams.map((d: { src: string; alt: string; caption?: string }) => (
+                  <figure key={d.src}>
+                    <a href={d.src} target="_blank" rel="noopener noreferrer"
+                      className="block rounded-xl overflow-hidden border border-gray-200 hover:shadow-md transition-shadow">
+                      <img src={d.src} alt={d.alt} className="w-full h-auto block" loading="lazy" />
+                    </a>
+                    {d.caption && <figcaption className="text-sm text-gray-500 mt-2.5">{d.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </SectionCard>
+          </motion.div>
+        )}
 
         {/* Deck — full width below columns */}
         {hasDeck && (
