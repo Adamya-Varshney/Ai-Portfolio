@@ -184,7 +184,7 @@ function ProjectCard({ project, onViewDeck, navigable }: { project: any; onViewD
       className={`group rounded-2xl overflow-hidden flex flex-col h-full bg-white border border-gray-200 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${navigable ? 'cursor-pointer' : ''}`}
     >
       {/* Cover image */}
-      <div className={`relative shrink-0 overflow-hidden ${project.imageFit === 'contain' ? 'aspect-[16/9] bg-white' : 'h-44 sm:h-48 bg-gray-100'}`}>
+      <div className={`relative shrink-0 overflow-hidden ${project.imageFit === 'contain' ? 'aspect-[16/9] bg-white' : project.imageFit === 'full' ? 'aspect-[16/9] bg-gray-950' : 'h-44 sm:h-48 bg-gray-100'}`}>
         {hasImage ? (
           <Image
             src={project.images[0].src}
