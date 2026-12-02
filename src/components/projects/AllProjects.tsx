@@ -13,6 +13,7 @@ const ALL_PROJECTS = config.projects as any[];
 
 const TABS = [
   { id: 'product', label: 'AI Enabled Product Management', section: 'Product & Tech Projects', color: '#2563eb' },
+  { id: 'cases', label: 'Product Case Studies', section: 'Product Case Studies', color: '#ea580c' },
   { id: 'strategy', label: 'Business Strategy & GTM', section: 'Business Strategy & GTM Projects', color: '#dc2626' },
   { id: 'case', label: 'CX & Product Management', section: 'Case Competitions', color: '#16a34a' },
 ];

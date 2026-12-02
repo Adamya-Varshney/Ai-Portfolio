@@ -18,6 +18,7 @@ const SECTION_COLOR: Record<string, string> = {
   'Product & Tech Projects': '#2563eb',
   'Business Strategy & GTM Projects': '#dc2626',
   'Case Competitions': '#16a34a',
+  'Product Case Studies': '#ea580c',
 };
 
 // Convert a hex color to a very light tint for backgrounds
