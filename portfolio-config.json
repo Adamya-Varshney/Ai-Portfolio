@@ -595,6 +595,91 @@
       "accentColor": "#0a66c2"
     },
     {
+      "title": "Strava : Monetizing Working Professionals",
+      "sidebarTitle": "Strava",
+      "section": "Product & Tech Projects",
+      "category": "PM Case Study / Monetization",
+      "imageFit": "full",
+      "description": "A product case study on converting more Strava users to paid, focused on working professionals. It splits the audience into busy professionals with families, commuters living away from home (the prioritized segment) and remote workers, then maps seven reasons they don't pay, from not knowing safe local routes to the perceived limited value of paid features. Four solution areas are scored on impact and effort. The two quick wins, Workplace Routes & Local Discovery and Premium Insights, are designed as concept mockups on Strava's existing Maps and Progress screens, with paywalls triggered by the user's own runs and goals rather than a generic feature list.",
+      "objective": "Strava's free tier already covers tracking, so many working professionals never see a reason to pay. Their real problems are finding time to train, not knowing safe routes near work, and not having people to run with. Paid features read as a feature list rather than an answer to those problems. The goal: find where Premium can solve a felt need for this segment, rank the options by impact and effort, and design the highest-leverage ones so the upgrade moment follows from the user's own behaviour.",
+      "techStack": [
+        "Product Strategy",
+        "User Segmentation",
+        "Impact vs Effort",
+        "Monetization",
+        "Paywall Design",
+        "Concept Mockups",
+        "Interactive Prototype",
+        "Metrics Design"
+      ],
+      "date": "2026",
+      "status": "Completed",
+      "featured": true,
+      "links": [
+        {
+          "name": "Prototype",
+          "url": "https://claude.ai/artifact/C6A1cXrKoNzvQ8W5eBwV1N"
+        }
+      ],
+      "images": [
+        {
+          "src": "/projects/strava.png",
+          "alt": "Strava monetization case study for working professionals"
+        }
+      ],
+      "diagramsTitle": "Prioritization & Mockups",
+      "diagrams": [
+        {
+          "src": "/projects/strava-prioritization.png",
+          "alt": "Impact vs effort matrix for four Strava monetization features",
+          "caption": "Four solution areas scored on impact and effort (1–5). Workplace Routes (2.0) and Premium Insights (1.33) land as quick wins; Partner Offers is a later big bet, and Social & Community is a retention play rather than a conversion driver."
+        },
+        {
+          "src": "/projects/strava-quickwin-routes.png",
+          "alt": "Quick win 1: Workplace Routes & Local Discovery mockups",
+          "caption": "Quick win 1, Workplace Routes & Local Discovery: Maps opens in a \"Near work\" mode with curated routes inside a 5-mile ring, route detail adds safety badges and a \"when it's busy\" chart from heatmap data, and the paywall appears only after the free route is used."
+        },
+        {
+          "src": "/projects/strava-quickwin-insights.png",
+          "alt": "Quick win 2: Premium Insights mockups",
+          "caption": "Quick win 2, Premium Insights: Progress leads with a goal built from the user's PR, the training plan fits their best time slot with a \"Busy week?\" option, and the paywall sells today's time against the target instead of a feature list."
+        }
+      ],
+      "keyInsights": [
+        {
+          "icon": "🎯",
+          "label": "Prioritized segment",
+          "text": "Commuting professionals living away from family: long commutes, unfamiliar local routes, and a need for safe, interesting places to run near work."
+        },
+        {
+          "icon": "💸",
+          "label": "Why they don't pay",
+          "text": "No time, unfamiliar geography, no workout companions nearby, and above all a perceived limited value of paid features against free alternatives."
+        },
+        {
+          "icon": "📊",
+          "label": "Impact ÷ effort ranking",
+          "text": "Workplace Routes scores 2.0 and Premium Insights 1.33, both quick wins. Partner Offers (1.0) needs a new B2B motion; Social & Community (0.75) helps retention more than conversion."
+        },
+        {
+          "icon": "🗺️",
+          "label": "Quick win 1: routes near work",
+          "text": "Reuses existing heatmap and route data: a Home / Work toggle, ≤ 30 min and lit-at-night filters, safety badges and peak-time charts, with one free route before the paywall."
+        },
+        {
+          "icon": "⏱️",
+          "label": "Quick win 2: goal-led Premium",
+          "text": "\"Subscribe\" becomes \"Get your 6-week plan\": a goal from the user's own PR, a plan that fits a workday, and a paywall showing today's time against the target."
+        },
+        {
+          "icon": "📈",
+          "label": "Measuring success",
+          "text": "North star: paid subscribers. L1: trial-to-paid conversion, feature-driven upgrades, route discovery usage and retention. Key risk: existing B2B sales capacity could move Partner Offers up the list."
+        }
+      ],
+      "accentColor": "#fc4c02"
+    },
+    {
       "title": "Pocket",
       "section": "Product & Tech Projects",
       "category": "AI / FinTech",

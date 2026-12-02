@@ -255,7 +255,7 @@ export default function ProjectPage() {
 
         {project.diagrams?.length > 0 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.4 }} className="mt-8">
-            <SectionCard title="Architecture & Workflows" icon={<Workflow className="h-5 w-5" />}>
+            <SectionCard title={project.diagramsTitle ?? 'Architecture & Workflows'} icon={<Workflow className="h-5 w-5" />}>
               <div className="space-y-8">
                 {project.diagrams.map((d: { src: string; alt: string; caption?: string }) => (
                   <figure key={d.src}>
