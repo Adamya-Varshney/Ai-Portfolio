@@ -530,6 +530,66 @@
       "accentColor": "#f4512c"
     },
     {
+      "title": "Research Agent — AI User Research for PMs",
+      "sidebarTitle": "Research Agent",
+      "section": "Product & Tech Projects",
+      "category": "Agentic AI / User Research",
+      "imageFit": "full",
+      "description": "Research Agent turns a problem statement into evidence a PM can defend, then checks designs against it. It runs a six-step pipeline: an LLM drafts the research brief (questions, hypotheses, queries) for human approval; it collects posts from X and Reddit through official APIs plus uploaded exports, surveys and interview notes; classifies every post (pain, workaround, feature request, willingness to pay, competitor mention) and scores themes by distinct authors, with every quote verified word for word against its source; generates a Mom Test interview guide, screener and survey for the gaps; audits wireframes with a vision model against Nielsen's heuristics and the research insights; and compiles a 12-section report with a hypothesis scorecard, opportunity map and evidence appendix.",
+      "objective": "AI research tools happily summarise the internet, but PMs can't defend what they produce: quotes are paraphrased or invented, one loud user looks like a trend, and marketing posts pass as user voice. Research Agent is built for evidence you can stand behind. Counts, quotes and confidence are computed in code, not by the model; promotional posts are excluded; one subreddit caps confidence at medium; and every claim in the report must cite an insight or it is marked uncited.",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "Ollama (gpt-oss, vision models)",
+        "X API",
+        "Reddit API",
+        "Zod",
+        "Netlify Blobs",
+        "Vitest",
+        "Prompt Engineering",
+        "Human-in-the-loop"
+      ],
+      "date": "2026",
+      "status": "Completed",
+      "featured": true,
+      "isLive": false,
+      "links": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/Adamya-Varshney/pm-research-agent"
+        }
+      ],
+      "images": [
+        {
+          "src": "/projects/pm-research-agent.png",
+          "alt": "Research Agent: from a problem statement to evidence you can defend"
+        }
+      ],
+      "keyInsights": [
+        {
+          "icon": "🔎",
+          "label": "Verbatim only",
+          "text": "Quotes are checked against the stored source text; anything the model paraphrased is dropped."
+        },
+        {
+          "icon": "👥",
+          "label": "Authors, not posts",
+          "text": "Themes are scored by distinct authors × intensity × recency, so one vocal user can't fake a trend."
+        },
+        {
+          "icon": "📣",
+          "label": "Promotion filtered",
+          "text": "In live X tests ~8 of 10 topic posts were marketing; they're labelled promotional and never count as evidence."
+        },
+        {
+          "icon": "🖼️",
+          "label": "Design audit",
+          "text": "A vision model maps each screen to the user pains it addresses and the ones it misses."
+        }
+      ],
+      "accentColor": "#2563eb"
+    },
+    {
       "title": "Linkedin : Improving Job Hunting Experience",
       "sidebarTitle": "Linkedin Case Study",
       "section": "Product Case Studies",
