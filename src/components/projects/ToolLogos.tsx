@@ -28,15 +28,15 @@ function CustomGlyph({ kind, className }: { kind: 'lovable' | 'antigravity'; cla
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
       <defs>
-        <linearGradient id="tl-antigravity" gradientUnits="userSpaceOnUse" x1="4" y1="20" x2="20" y2="4">
-          <stop offset="0" stopColor="#4285F4" />
-          <stop offset="0.35" stopColor="#34A853" />
-          <stop offset="0.65" stopColor="#FBBC05" />
-          <stop offset="1" stopColor="#EA4335" />
-        </linearGradient>
+        <radialGradient id="tl-antigravity" gradientUnits="userSpaceOnUse" cx="14" cy="3" r="13">
+          <stop offset="0" stopColor="#EA4335" />
+          <stop offset="0.22" stopColor="#FBBC05" />
+          <stop offset="0.42" stopColor="#34A853" />
+          <stop offset="0.68" stopColor="#4285F4" />
+          <stop offset="1" stopColor="#3B82F6" />
+        </radialGradient>
       </defs>
-      <path fill="none" stroke="url(#tl-antigravity)" strokeWidth="3.6" strokeLinecap="round" d="M4 20.5C4.8 13 7.6 4 12 4s7.2 9 8 16.5" />
-      <path fill="none" stroke="url(#tl-antigravity)" strokeWidth="3.2" strokeLinecap="round" d="M9 15.5h6" />
+      <path fill="url(#tl-antigravity)" d="M2.3 21.4C5.2 16.8 7.4 3 12 3s6.8 13.8 9.7 18.4c-.9 1.1-3 .9-4-.6C15.8 17.4 14.2 13.6 12 13.6S8.2 17.4 6.3 20.8c-1 1.5-3.1 1.7-4 .6z" />
     </svg>
   );
 }
