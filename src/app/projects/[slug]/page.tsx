@@ -6,6 +6,7 @@ import { fromSlug } from '@/lib/project-slug';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import DeckViewer from '@/components/projects/DeckViewer';
+import ToolLogos from '@/components/projects/ToolLogos';
 import {
   ArrowLeft, ExternalLink, Tag,
   Layers, ChevronRight, FileText, Target, Lightbulb, Workflow
@@ -157,9 +158,12 @@ export default function ProjectPage() {
           <p className="font-mono text-[12.5px] uppercase tracking-[0.08em] text-faint mb-3">
             {[project.category ?? project.section, project.date].filter(Boolean).join(' · ')}
           </p>
-          <h1 className="font-serif text-[46px] sm:text-[64px] md:text-[76px] leading-[0.98] tracking-[-0.02em] text-ink">
-            {project.title}
-          </h1>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <h1 className="font-serif text-[46px] sm:text-[64px] md:text-[76px] leading-[0.98] tracking-[-0.02em] text-ink">
+              {project.title}
+            </h1>
+            <ToolLogos project={project} size="lg" max={12} />
+          </div>
         </motion.div>
 
         {/* Two-column layout */}

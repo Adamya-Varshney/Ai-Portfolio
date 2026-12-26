@@ -7,6 +7,7 @@ import { getConfig } from '@/lib/config-loader';
 import { toSlug } from '@/lib/project-slug';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import ToolLogos from './ToolLogos';
 
 const config = getConfig();
 const ALL_PROJECTS = config.projects as any[];
@@ -66,9 +67,12 @@ function ProjectCard({ project, wide }: { project: any; wide: boolean }) {
             </span>
           )}
         </div>
-        <h3 className="font-serif text-[32px] sm:text-[38px] leading-[1.04] tracking-[-0.01em] text-ink">
-          {project.title}
-        </h3>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <h3 className="font-serif text-[32px] sm:text-[38px] leading-[1.04] tracking-[-0.01em] text-ink">
+            {project.title}
+          </h3>
+          <ToolLogos project={project} />
+        </div>
         <p className="fade-out-text text-[15px] leading-[1.6] text-muted-ink line-clamp-3 max-w-[520px]">
           {project.description}
         </p>
