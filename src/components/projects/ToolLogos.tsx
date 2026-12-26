@@ -4,10 +4,10 @@ import {
   siNextdotjs, siFigma, siLangchain, siLanggraph, siClaude, siModelcontextprotocol, siFastapi,
   siSupabase, siPostgresql, siVercel, siRailway, siGooglesheets, siGoogleappsscript, siTypescript,
   siOllama, siX, siReddit, siZod, siNetlify, siVitest, siScikitlearn, siN8n, siHuggingface, siMeta,
-  siGooglecolab, siGithub,
+  siGooglecolab, siGithub, siStrava,
 } from 'simple-icons';
 
-type Tool = { name: string; hex: string; path?: string; mono?: string; svg?: 'lovable' | 'antigravity' };
+type Tool = { name: string; hex: string; path?: string; mono?: string; bg?: string; svg?: 'lovable' | 'antigravity' };
 
 function CustomGlyph({ kind, className }: { kind: 'lovable' | 'antigravity'; className: string }) {
   if (kind === 'lovable') {
@@ -76,6 +76,11 @@ const TOOLS = {
   lovable: { name: 'Lovable', hex: '#ff3d77', svg: 'lovable' },
   antigravity: { name: 'Antigravity', hex: '#4285F4', svg: 'antigravity' },
   canva: badge('Canva', '#00c4cc', 'C'),
+  strava: icon(siStrava),
+  zomato: { name: 'Zomato', hex: '#ffffff', bg: '#E23744', mono: 'z' },
+  linkedin: { name: 'LinkedIn', hex: '#ffffff', bg: '#0A66C2', mono: 'in' },
+  rapido: { name: 'Rapido', hex: '#111111', bg: '#F9C933', mono: 'R' },
+  matiks: { name: 'Matiks', hex: '#C6F432', bg: '#111111', mono: 'M' },
 } satisfies Record<string, Tool>;
 type Key = keyof typeof TOOLS;
 
@@ -93,10 +98,20 @@ const HOST_RULES: [RegExp, Key][] = [
   [/canva\./, 'canva'], [/colab\.research/, 'colab'], [/github\.com/, 'github'],
 ];
 
+// Case studies lead with the logo of the product they study, and drop Claude
+// (it only hosts the prototype artifacts, which is noise next to the brand).
+const CASE_BRANDS: [RegExp, Key][] = [
+  [/^linkedin/i, 'linkedin'], [/^strava/i, 'strava'], [/^matiks/i, 'matiks'],
+  [/^rapido/i, 'rapido'], [/^zomato/i, 'zomato'], [/^openai/i, 'openai'],
+];
+
 export function toolsFor(project: any): Tool[] {
   const keys = new Set<Key>();
+  const isCase = project.section === 'Product Case Studies';
+  if (isCase) for (const [re, k] of CASE_BRANDS) if (re.test(project.title)) keys.add(k);
   for (const t of project.techStack ?? []) for (const [re, k] of STACK_RULES) if (re.test(t)) keys.add(k);
   for (const l of project.links ?? []) for (const [re, k] of HOST_RULES) if (re.test(l.url)) keys.add(k);
+  if (isCase) keys.delete('claude');
   return [...keys].map((k) => TOOLS[k]);
 }
 
@@ -122,6 +137,7 @@ export default function ToolLogos({ project, size = 'sm', max = 7 }: { project: 
           key={t.name}
           variants={{ hidden: { opacity: 0, y: 8, scale: 0.6 }, show: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 420, damping: 22 } } }}
           whileHover={{ y: -4, rotate: i % 2 ? 6 : -6, scale: 1.12 }}
+          style={t.bg ? { background: t.bg, borderColor: t.bg } : undefined}
           className={`group/tool relative grid place-items-center ${box} rounded-xl bg-white border border-ink/10 shadow-[0_1px_2px_rgba(16,20,27,0.06)] cursor-default`}
         >
           {t.svg ? (
