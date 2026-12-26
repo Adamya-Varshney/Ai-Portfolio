@@ -26,10 +26,10 @@ const stats = [
 ];
 
 const highlights = [
-  { icon: Sparkles, eyebrow: '01 · AI', title: 'AI & Agentic Products', desc: 'End-to-end RAG pipelines, multi-agent orchestration, and AI-driven CRMs.' },
-  { icon: Rocket, eyebrow: '02 · Build', title: '0-to-N Builder', desc: 'Full product lifecycles from MVP to market expansion for B2B & D2C.' },
-  { icon: Users, eyebrow: '03 · Lead', title: 'Cross-functional Lead', desc: 'Quantifiable impact with a customer-first, data-first mindset.' },
-  { icon: LineChart, eyebrow: '04 · Grow', title: 'GTM & Analytics', desc: 'GTM strategy and marketing analytics driving measurable growth.' },
+  { icon: Sparkles, grad: 'from-[#a78bfa] via-[#8b5cf6] to-[#ec4899]', glow: 'rgba(168,85,247,0.35)', eyebrow: '01 · AI', title: 'AI & Agentic Products', desc: 'End-to-end RAG pipelines, multi-agent orchestration, and AI-driven CRMs.' },
+  { icon: Rocket, grad: 'from-[#fdba74] via-[#f97316] to-[#ef4444]', glow: 'rgba(249,115,22,0.35)', eyebrow: '02 · Build', title: '0-to-N Builder', desc: 'Full product lifecycles from MVP to market expansion for B2B & D2C.' },
+  { icon: Users, grad: 'from-[#67e8f9] via-[#3b82f6] to-[#6366f1]', glow: 'rgba(59,130,246,0.35)', eyebrow: '03 · Lead', title: 'Cross-functional Lead', desc: 'Quantifiable impact with a customer-first, data-first mindset.' },
+  { icon: LineChart, grad: 'from-[#bef264] via-[#22c55e] to-[#0d9488]', glow: 'rgba(34,197,94,0.35)', eyebrow: '04 · Grow', title: 'GTM & Analytics', desc: 'GTM strategy and marketing analytics driving measurable growth.' },
 ];
 
 const timeline = [
@@ -96,19 +96,35 @@ export function Presentation() {
 
       {/* What I do */}
       <SectionDivider label="What I do" />
-      <motion.div {...fade(0.12)} className="w-full max-w-[1072px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 mb-20 sm:mb-28">
-        {highlights.map(h => {
+      <motion.div {...fade(0.12)} className="w-full max-w-[1072px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 sm:gap-x-10 mb-20 sm:mb-28 pt-4">
+        {highlights.map((h, i) => {
           const Icon = h.icon;
           return (
-            <div key={h.title} className="relative overflow-hidden rounded-3xl border border-ink/8 bg-gradient-to-b from-white to-card-grey p-6 sm:p-7">
-              <div className="dot-texture absolute -right-6 -bottom-6 h-36 w-48 opacity-80 [mask-image:radial-gradient(circle_at_bottom_right,#000,transparent_70%)]" />
-              <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-white border border-ink/10 text-ink-2 shadow-sm">
-                <Icon className="h-4.5 w-4.5" />
-              </span>
-              <p className="relative font-mono text-[12px] uppercase tracking-[0.06em] text-faint mt-5">{h.eyebrow}</p>
-              <h3 className="relative font-serif text-[30px] sm:text-[34px] leading-[1.05] tracking-[-0.01em] text-ink mt-1.5">{h.title}</h3>
-              <p className="relative text-[15px] leading-[1.6] text-muted-ink mt-2.5 max-w-[420px]">{h.desc}</p>
-            </div>
+            <motion.div
+              key={h.title}
+              initial={{ opacity: 0, y: 24, scale: 0.9 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ type: 'spring', stiffness: 260, damping: 20, delay: i * 0.08 }}
+              className="group flex flex-col items-center text-center"
+            >
+              <motion.div
+                animate={{ y: [0, -7, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: i * 0.6 }}
+                whileHover={{ scale: 1.08, rotate: i % 2 ? 4 : -4 }}
+                className="relative"
+              >
+                <span aria-hidden className="absolute inset-x-2 -bottom-3 h-6 rounded-full blur-xl" style={{ background: h.glow }} />
+                <span className={`relative flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-[30%] bg-gradient-to-br ${h.grad} shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_10px_24px_-8px_rgba(16,20,27,0.35)] overflow-hidden`}>
+                  <span aria-hidden className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/40 to-transparent" />
+                  <span aria-hidden className="absolute -right-4 -top-4 h-12 w-12 rounded-full bg-white/25 blur-md transition-transform duration-500 group-hover:translate-x-[-40px] group-hover:translate-y-[40px]" />
+                  <Icon className="relative h-10 w-10 sm:h-12 sm:w-12 text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]" strokeWidth={1.8} />
+                </span>
+              </motion.div>
+              <p className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-faint mt-7">{h.eyebrow}</p>
+              <h3 className="font-serif text-[24px] sm:text-[28px] leading-[1.08] tracking-[-0.01em] text-ink mt-1.5">{h.title}</h3>
+              <p className="text-[14px] leading-[1.6] text-muted-ink mt-2 max-w-[240px]">{h.desc}</p>
+            </motion.div>
           );
         })}
       </motion.div>
