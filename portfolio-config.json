@@ -921,6 +921,7 @@
       "imageFit": "contain",
       "description": "An AI expense tracker offering smart cash-flow management and visual summaries that explain spending habits. Translates raw transactions into plain-language insights so users understand the 'why' behind their spending.",
       "techStack": [
+        "Antigravity",
         "LLM Summarization",
         "AI Financial Insights",
         "Spending Pattern Analysis",
